@@ -19,6 +19,11 @@ class Chicken extends MovableObject {
         this.direction = -1;
         this.isDead = false;
         this.deadAt = 0;
+        this.setupOffsets();
+    }
+
+    /** Legt die Abstaende fuer die Kollision fest. */
+    setupOffsets() {
         this.offsetLeft = 20;
         this.offsetRight = 20;
         this.offsetTop = 25;
