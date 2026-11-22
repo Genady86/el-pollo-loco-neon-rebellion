@@ -36,7 +36,7 @@ class World {
     /** Aktualisiert Pico, Gegner und die Spielwelt. */
     update(dt) {
         this.character.update(dt);
-        this.enemies.forEach((enemy) => enemy.update(dt));
+        this.enemies.forEach((enemy) => enemy.update(dt, this.character.x));
         this.endboss.update(dt, this.character.x);
         this.clouds.forEach((cloud) => cloud.update(dt, this.levelWidth));
         this.checkCollisions();

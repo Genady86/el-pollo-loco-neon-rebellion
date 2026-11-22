@@ -14,6 +14,7 @@ class Chicken extends MovableObject {
         this.x = x;
         this.y = 290;
         this.startX = x;
+        this.detectionRange = 250;
         this.speed = 55;
         this.direction = -1;
         this.isDead = false;
@@ -24,13 +25,19 @@ class Chicken extends MovableObject {
         this.offsetBottom = 15;
     }
 
-    /** Patrouilliert, solange der Gegner lebt. */
-    update(dt) {
+    /** Patrouilliert und blickt zu Pico, wenn er nah genug ist. */
+    update(dt, picoX) {
         if (this.isDead) return this.updateDeathAnimation();
         if (this.x < this.startX - 55) this.direction = 1;
         if (this.x > this.startX + 55) this.direction = -1;
         this.x += this.direction * this.speed * dt;
         this.otherDirection = this.direction > 0;
+
+        // Pico in der Naehe: Blickrichtung anpassen, Patrouille beibehalten.
+        const distance = picoX - this.x;
+        if (Math.abs(distance) < this.detectionRange) {
+            this.otherDirection = distance > 0;
+        }
     }
 
     /** Startet nach einem erfolgreichen Sprung oder Flaschenwurf. */
