@@ -78,7 +78,7 @@ body {
 }
 .overlay-screen::before,
 .result-screen::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 10px;
     pointer-events: none;
@@ -218,46 +218,6 @@ body {
         0 0 26px rgba(59, 205, 246, 0.2);
 }
 
-@media (max-width: 680px) {
-    .game-hud {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-        padding: 6px;
-    }
-    .game-hud > div {
-        padding: 7px 9px;
-        gap: 4px;
-    }
-    .game-hud strong {
-        font-size: 15px;
-    }
-    .game-header {
-        padding: 4px 0;
-    }
-    .level-badge {
-        padding: 8px 11px;
-    }
-    .game-controls {
-        padding: 9px;
-    }
-}
-@media (max-height: 540px) and (orientation: landscape) and (pointer: coarse) {
-    .game-hud {
-        display: none;
-    }
-    #canvas {
-        box-shadow: none;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .screen-actions button {
-        transition: none;
-    }
-    .screen-actions button:hover {
-        transform: none;
-    }
-}
-
 /* FORGE-CRAFTING-1 */
 #forge-status.forge-ready {
     color: #7dffdc;
@@ -270,113 +230,6 @@ body {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    #forge-status.forge-ready {
-        animation: none;
-    }
-}
-
-@media (max-width: 1100px) and (orientation: landscape) and (pointer: coarse) {
-    .mobile-controls {
-        flex-wrap: wrap;
-    }
-}
-
-/* ==========================================
-   MOBILE-LANDSCAPE-FINISH-01
-   Kompaktes Layout ohne vertikales Scrollen
-========================================== */
-
-@media (max-height: 540px) and (orientation: landscape) and (pointer: coarse) {
-    body:has(#game-screen:not([hidden])) {
-        box-sizing: border-box;
-        height: 100dvh;
-        min-height: 0;
-        padding: 4px;
-        overflow: hidden;
-        justify-content: flex-start;
-    }
-
-    main:has(#game-screen:not([hidden])) {
-        width: 98vw;
-        max-width: 100%;
-        height: calc(100dvh - 8px);
-        overflow: hidden;
-    }
-
-    #game-screen:not([hidden]) {
-        display: grid;
-        grid-template-rows: auto auto minmax(0, 1fr) auto;
-        height: 100%;
-        min-height: 0;
-        align-items: center;
-    }
-
-    .game-header,
-    .game-hud,
-    .game-controls {
-        display: none;
-    }
-
-    .game-actions {
-        width: 100%;
-        gap: 6px;
-        padding: 0;
-        margin: 0;
-        justify-content: flex-end;
-    }
-
-    .game-actions button {
-        min-height: 32px;
-        padding: 4px 9px;
-        font-size: 12px;
-    }
-
-    #forge-status {
-        margin: 2px 0 4px;
-        font-size: 13px;
-        line-height: 1.2;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    #canvas {
-        display: block;
-        justify-self: center;
-        align-self: center;
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        max-height: 100%;
-        min-height: 0;
-        aspect-ratio: 3 / 2;
-        margin: 0 auto;
-    }
-
-    .mobile-controls {
-        display: flex;
-        width: 100%;
-        gap: 4px;
-        margin: 0;
-        padding: 2px 0;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .mobile-controls button {
-        min-width: 0;
-        min-height: 44px;
-        padding: 5px 8px;
-        font-size: clamp(12px, 2vw, 16px);
-        white-space: nowrap;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-    }
-}
-
 /* TOUCH-CONTROLS-LOCK-01 */
 .mobile-controls button {
     -webkit-user-drag: none;
@@ -386,32 +239,6 @@ body {
     transform: scale(0.96);
     border-color: #52e9ff;
     box-shadow: 0 0 16px rgba(82, 233, 255, 0.5);
-}
-
-/* Spiel soll ohne Scrollen sichtbar sein */
-@media (max-height: 950px) and (pointer: fine) {
-    body {
-        padding: 10px 12px;
-        justify-content: flex-start;
-    }
-
-    .game-header {
-        margin-bottom: 8px;
-    }
-
-    .game-actions,
-    .game-hud {
-        margin-bottom: 6px;
-    }
-
-    #canvas {
-        width: min(100%, calc((100dvh - 360px) * 1.5));
-        height: auto;
-    }
-
-    .game-controls {
-        padding: 8px 12px;
-    }
 }
 
 /* Siegbildschirm ueber dem Spielfeld anzeigen */

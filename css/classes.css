@@ -1,0 +1,247 @@
+/* Allgemeine CSS-Klassen: Layout, HUD, Menues und Buttons. */
+
+
+/* ========================================
+   NEON-UEBERSCHRIFT
+======================================== */
+
+.game-header {
+    width: min(96vw, 960px);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin: 0 auto 16px;
+}
+
+.game-kicker {
+    margin: 0 0 8px;
+
+    color: #e6a2dc;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.neon-title {
+    margin: 0;
+
+    font-size: clamp(28px, 4vw, 48px);
+    color: #ffce65;
+
+    text-shadow: 0 0 14px #d97a40;
+}
+
+.neon-title span {
+    color: #41dfff;
+    text-shadow: 0 0 14px #169ec9;
+}
+
+/* ========================================
+   LEVELANZEIGE
+======================================== */
+
+.level-badge {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 12px 18px;
+
+    border: 1px solid #8257c6;
+    border-radius: 12px;
+
+    background: #1c1734;
+    white-space: nowrap;
+}
+
+.level-badge small {
+    color: #c6b4e6;
+    letter-spacing: 2px;
+}
+
+.level-badge strong {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   PREMIUM HUD
+======================================== */
+
+.game-hud {
+    width: min(96vw, 960px);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 14px 20px;
+    margin: 0 auto 12px;
+
+    background: rgba(25, 22, 49, 0.96);
+    border: 1px solid #8856c9;
+    border-radius: 12px;
+
+    box-shadow: 0 0 18px rgba(155, 69, 222, 0.25);
+}
+
+.hud-lives,
+.hud-coins {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hud-coins {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.hud-label {
+    display: block;
+
+    color: #cfc0e7;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Lebensanzeige */
+.hearts {
+    display: flex;
+    gap: 9px;
+
+    color: #ff547d;
+    font-size: 28px;
+    line-height: 1;
+
+    text-shadow: 0 0 10px #ed4671;
+}
+
+/* Muenzanzeige */
+.coin-counter {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+
+    color: #ffd76e;
+    font-size: 22px;
+
+    text-shadow: 0 0 8px rgba(255, 214, 107, 0.3);
+}
+
+/* ========================================
+   PREMIUM BEDIENLEISTE
+======================================== */
+
+.game-controls {
+    box-sizing: border-box;
+    width: min(96vw, 960px);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin: 0 auto;
+    padding: 14px 20px;
+
+    background: rgba(25, 22, 49, 0.96);
+    border: 1px solid #8856c9;
+    border-radius: 10px;
+
+    box-shadow: 0 0 15px rgba(155, 69, 222, 0.15);
+}
+
+.control-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #d6d0e8;
+    font-size: 13px;
+}
+
+.control-hint kbd {
+    display: inline-block;
+    padding: 6px 9px;
+
+    background: #30264e;
+    border: 1px solid #7956aa;
+    border-radius: 5px;
+
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ========================================
+   PREMIUM BUTTONS - NEON REBELLION
+======================================== */
+
+.game-actions {
+    width: min(96vw, 960px);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 auto 12px;
+}
+
+.game-actions button {
+    appearance: none;
+    padding: 10px 16px;
+
+    border: 1px solid #7956aa;
+    border-radius: 8px;
+
+    background: #30264e;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+.game-actions button:hover {
+    background: #49366f;
+    transform: translateY(-2px);
+}
+
+.game-actions button:focus-visible {
+    outline: 2px solid #41dfff;
+    outline-offset: 3px;
+}
+.overlay-screen, .result-screen {
+    min-height: 360px; display: flex; flex-direction: column; justify-content: center;
+    align-items: center; text-align: center; padding: 28px;
+    background: linear-gradient(135deg, #161126, #302049); border: 2px solid #9b45de;
+    border-radius: 14px; box-shadow: 0 0 28px #9b45de55;
+}
+.overlay-screen h2, .result-screen h2 { color: #41dfff; font-size: clamp(24px, 4vw, 42px); }
+.overlay-screen p { max-width: 520px; line-height: 1.5; }
+.overlay-screen a { color: #ffce65; }
+.screen-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.screen-actions button, .mobile-controls button { border: 1px solid #a36cff; border-radius: 9px;
+    padding: 12px 20px; background: #352258; color: white; font-weight: bold; }
+.result-screen { position: absolute; inset: 0; z-index: 10; min-height: 0; background: #241936ef; }
+.game-hud { width: 100%; flex-wrap: wrap; font-size: 20px; }
+.game-hud > div { display: flex; flex-direction: column; min-width: 105px; gap: 5px; }
+.game-actions, .game-controls { width: 100%; }
+.help-dialog { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; }
+.help-backdrop { position: absolute; inset: 0; background: #000b; }
+.help-panel { position: relative; z-index: 1; width: min(92vw, 520px); padding: 28px;
+    border-radius: 15px; background: #241936; border: 2px solid #41dfff; }
+.mobile-controls { display: none; }
