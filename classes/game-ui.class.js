@@ -110,17 +110,13 @@ class GameUI {
     static bindButtons() {
         document.getElementById('start-btn').addEventListener('click', () => this.startGame());
         document.getElementById('restart-btn').addEventListener('click', () => this.startGame());
-        document
-            .getElementById('game-restart-btn')
-            .addEventListener('click', () => this.startGame());
+        document.getElementById('game-restart-btn').addEventListener('click', () => this.startGame());
         document.getElementById('home-btn').addEventListener('click', () => this.showHome());
         document.getElementById('sound-btn').addEventListener('click', () => this.toggleSound());
         document.getElementById('pause-btn').addEventListener('click', () => this.togglePause());
         document.getElementById('help-btn').addEventListener('click', () => this.showHelp());
         document.getElementById('help-close').addEventListener('click', () => this.closeHelp());
-        document
-            .getElementById('fullscreen-btn')
-            .addEventListener('click', () => this.fullscreen());
+        document.getElementById('fullscreen-btn').addEventListener('click', () => this.fullscreen());
     }
 
     /** Schließt die Spielanleitung. */
