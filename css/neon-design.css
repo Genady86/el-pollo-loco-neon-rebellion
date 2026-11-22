@@ -413,3 +413,10 @@ body {
         padding: 8px 12px;
     }
 }
+
+/* Siegbildschirm ueber dem Spielfeld anzeigen */
+#result-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+}
