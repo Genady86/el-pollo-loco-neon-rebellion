@@ -9,11 +9,16 @@ class World {
         this.setup.loadLevel();
         this.setup.createCharacter();
         this.setup.createStatusBars();
+        this.setupManagers();
+        this.renderer = new WorldRenderer(this);
+        this.setup.prepareGame();
+    }
+
+    /** Erstellt die drei Manager fuer die Spielwelt. */
+    setupManagers() {
         this.collisionManager = new CollisionManager(this);
         this.projectileManager = new ProjectileManager(this);
         this.particleManager = new ParticleManager(this);
-        this.renderer = new WorldRenderer(this);
-        this.setup.prepareGame();
     }
 
     /** Stoppt die alte Spielrunde. */
