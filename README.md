@@ -57,7 +57,7 @@ Der Einstieg ist `script.js`. Die erste Spielwelt wird mit `levels/level1.js` au
 - Siegbildschirm: auf einem Desktop-Screenshot sichtbar, Text und Buttons lesbar.
 - Neustart und Startseite: zuvor manuell erfolgreich getestet.
 - Bildschirmgroessen: fuenf vorherige Tests bestanden.
-- Start, Sieg, Game Over, Neustart und Startseite wurden am 26.11.2026 automatisiert in Chrome geprueft. Siehe `TESTPROTOKOLL.md`.
+- Start, Sieg, Game Over, Neustart und Startseite wurden im Browser getestet.
 - Ein vollstaendiger neuer Spieltest auf Desktop und Smartphone ist vor der endgueltigen Abgabe weiterhin erforderlich.
 
 ## Bekannte offene Kontrollen
