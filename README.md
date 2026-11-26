@@ -57,11 +57,12 @@ Der Einstieg ist `script.js`. Die erste Spielwelt wird mit `levels/level1.js` au
 - Siegbildschirm: auf einem Desktop-Screenshot sichtbar, Text und Buttons lesbar.
 - Neustart und Startseite: zuvor manuell erfolgreich getestet.
 - Bildschirmgroessen: fuenf vorherige Tests bestanden.
-- Ein vollstaendiger neuer Spieltest auf Desktop und Smartphone ist vor der endgueltigen Abgabe sinnvoll.
+- Start, Sieg, Game Over, Neustart und Startseite wurden am 26.11.2026 automatisiert in Chrome geprueft. Siehe `TESTPROTOKOLL.md`.
+- Ein vollstaendiger neuer Spieltest auf Desktop und Smartphone ist vor der endgueltigen Abgabe weiterhin erforderlich.
 
 ## Bekannte offene Kontrollen
 
-- CSS enthaelt teilweise noch `clamp()` und `:has()`. Diese Stellen muessen im Hinblick auf die bisher verwendeten Kurs-Techniken noch abgestimmt werden.
+- Die sieben Stellen mit `clamp()` und `:has()` wurden am 26.11.2026 durch einfache CSS-Werte und die Klasse `game-active` ersetzt. Die Darstellung muss weiterhin am echten Smartphone geprueft werden.
 - Vor Abgabe die Entwicklerkonsole, den kompletten Level-Durchlauf, Mobile-Querformat und Audio erneut kontrollieren.
 
 ## Projektziel
