@@ -1,3 +1,20 @@
+/* Lokal gespeicherte Schrift fuer Titel und Spielbuttons. */
+@font-face {
+    font-family: 'Rajdhani';
+    src: url('../fonts/Rajdhani-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+.neon-title,
+.game-kicker,
+.level-badge strong,
+.screen-actions button,
+.game-actions button,
+.mobile-controls button,
+.result-screen h2 {
+    font-family: 'Rajdhani', Arial, sans-serif;
+}
 /*
  * EL POLLO LOCO – NEON REBELLION
  * PREMIUM UI – Schritt 01: Design-System, HUD und Menue
