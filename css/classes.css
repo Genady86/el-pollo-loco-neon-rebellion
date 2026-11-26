@@ -27,7 +27,7 @@
 .neon-title {
     margin: 0;
 
-    font-size: clamp(28px, 4vw, 48px);
+    font-size: 42px;
     color: #ffce65;
 
     text-shadow: 0 0 14px #d97a40;
@@ -230,7 +230,7 @@
     background: linear-gradient(135deg, #161126, #302049); border: 2px solid #9b45de;
     border-radius: 14px; box-shadow: 0 0 28px #9b45de55;
 }
-.overlay-screen h2, .result-screen h2 { color: #41dfff; font-size: clamp(24px, 4vw, 42px); }
+.overlay-screen h2, .result-screen h2 { color: #41dfff; font-size: 36px; }
 .overlay-screen p { max-width: 520px; line-height: 1.5; }
 .overlay-screen a { color: #ffce65; }
 .screen-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }

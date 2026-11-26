@@ -16,7 +16,7 @@
     }
 
     .neon-title {
-        font-size: clamp(20px, 5vw, 30px);
+        font-size: 24px;
     }
 
     .level-badge {
@@ -213,7 +213,7 @@
 ========================================== */
 
 @media (max-height: 540px) and (orientation: landscape) and (pointer: coarse) {
-    body:has(#game-screen:not([hidden])) {
+    body.game-active {
         box-sizing: border-box;
         height: 100dvh;
         min-height: 0;
@@ -222,7 +222,7 @@
         justify-content: flex-start;
     }
 
-    main:has(#game-screen:not([hidden])) {
+    body.game-active main {
         width: 98vw;
         max-width: 100%;
         height: calc(100dvh - 8px);
@@ -294,7 +294,7 @@
         min-width: 0;
         min-height: 44px;
         padding: 5px 8px;
-        font-size: clamp(12px, 2vw, 16px);
+        font-size: 14px;
         white-space: nowrap;
         user-select: none;
         -webkit-user-select: none;

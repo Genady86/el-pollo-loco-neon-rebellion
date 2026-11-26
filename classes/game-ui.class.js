@@ -7,6 +7,7 @@ class GameUI {
         GameControls.clearKeyboard();
         this.hideOverlays();
         document.getElementById('game-screen').hidden = false;
+        document.body.classList.add('game-active');
         world = new World(canvas, keyboard);
         this.updateHUD(world);
         this.setForgeStatus('⚒️ Neon-Schmiede: Sammle 3 Münzen!');
@@ -23,6 +24,7 @@ class GameUI {
         audioManager.stopAll();
         this.hideOverlays();
         document.getElementById('game-screen').hidden = true;
+        document.body.classList.remove('game-active');
         document.getElementById('home-screen').hidden = false;
     }
 

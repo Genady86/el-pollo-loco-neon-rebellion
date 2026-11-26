@@ -83,7 +83,7 @@ body {
 .overlay-screen p,
 .result-screen p {
     color: var(--neon-muted);
-    font-size: clamp(14px, 1.6vw, 17px);
+    font-size: 16px;
 }
 .screen-actions {
     margin: 16px 0;
