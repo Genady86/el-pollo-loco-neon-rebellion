@@ -18,14 +18,14 @@ class AudioManager {
      */
     createSounds() {
         return {
-            jump: this.createSound('audio/sfx/character/characterJump.ogg', .45),
-            coin: this.createSound('audio/sfx/collectibles/collectSound.ogg', .55),
-            pickupBottle: this.createSound('audio/sfx/collectibles/bottleCollectSound.ogg', .45),
-            bandit: this.createSound('audio/sfx/chicken/chickenDead.ogg', .55),
-            hurt: this.createSound('audio/sfx/character/characterDamage.ogg', .35),
-            snore: this.createSound('audio/sfx/character/characterSnoring.ogg', .28),
-            boss: this.createSound('audio/sfx/endboss/endbossApproach.ogg', .35),
-            bottle: this.createSound('audio/sfx/throwable/bottleBreak.ogg', .35),
+            jump: this.createSound('audio/sfx/character/characterJump.ogg', .30),
+            coin: this.createSound('audio/sfx/collectibles/collectSound.ogg', .48),
+            pickupBottle: this.createSound('audio/sfx/collectibles/bottleCollectSound.ogg', .40),
+            bandit: this.createSound('audio/sfx/chicken/chickenDead.ogg', .48),
+            hurt: this.createSound('audio/sfx/character/characterDamage.ogg', .30),
+            snore: this.createSound('audio/sfx/character/characterSnoring.ogg', .24),
+            boss: this.createSound('audio/sfx/endboss/endbossApproach.ogg', .30),
+            bottle: this.createSound('audio/sfx/throwable/bottleBreak.ogg', .30),
         };
     }
 
