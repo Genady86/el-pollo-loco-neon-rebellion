@@ -67,7 +67,7 @@ class GameUI {
         const ready = available >= game.forge.price;
         element.classList.toggle('forge-ready', ready);
         element.textContent = ready
-            ? '⚒️ Schmiede bereit! E drücken: +2 Flaschen.'
+            ? '⚒️ 3 Münzen vorhanden! Gehe zur Neon-Schmiede und drücke E (+2 Flaschen).'
             : '⚒️ Schmiede: ' + available + '/3 verfügbare Münzen.';
     }
 

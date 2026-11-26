@@ -32,18 +32,21 @@ class WorldRenderer {
     }
 
     /**
-     * Zeichnet Bilder nebeneinander ohne Luecken.
-     * @param {HTMLImageElement} image - zu zeichnendes Bild
+     * Zeigt einen Bildausschnitt ohne wiederholte Bildnaht.
+     * @param {HTMLImageElement} image - Bild fuer die Hintergrundebene
      * @param {number} y - Y-Position in Pixeln
      * @param {number} height - Hoehe in Pixeln
-     * @param {number} speed - Geschwindigkeit
+     * @param {number} speed - Wie weit der Ausschnitt wandert
      */
     drawFiestaLayer(image, y, height, speed) {
+        const canvasWidth = this.world.canvas.width;
         const width = image.naturalWidth * height / image.naturalHeight;
-        const shift = (this.world.cameraX * speed) % width;
-        for (let x = -shift; x < this.world.canvas.width; x += width) {
-            this.ctx.drawImage(image, Math.round(x), y, Math.ceil(width) + 1, height);
-        }
+        const shown = Math.min(image.naturalWidth, image.naturalWidth * canvasWidth / width);
+        const maxCamera = Math.max(1, this.world.levelWidth - canvasWidth);
+        const progress = Math.min(1, this.world.cameraX / maxCamera);
+        const x = (image.naturalWidth - shown) * progress * speed;
+        this.ctx.drawImage(image, x, 0, shown, image.naturalHeight,
+            0, y, canvasWidth, height);
     }
 
     /** Drei 720px-Hintergrundbilder wiederholen sich ohne Luecke. */
