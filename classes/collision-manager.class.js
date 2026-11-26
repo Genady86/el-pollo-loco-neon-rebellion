@@ -86,6 +86,7 @@ class CollisionManager {
         world.lastDamageAt = GameState.now();
         world.energy = Math.max(0, world.energy - amount);
         world.character.hit();
+        audioManager.playSound('hurt');
         GameUI.updateHUD(world);
         if (world.energy <= 0) world.endGame(false);
     }

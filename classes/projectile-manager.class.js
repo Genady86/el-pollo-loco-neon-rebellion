@@ -89,7 +89,9 @@ class ProjectileManager {
      * @param {ThrowableObject} bottle - geworfene Flasche
      */
     breakBottle(bottle) {
+        if (bottle.isRemoved) return;
         bottle.isRemoved = true;
+        audioManager.playSound('bottle');
         this.world.emitParticles(bottle.x, bottle.y, '#54ffe6');
     }
 }

@@ -7,12 +7,25 @@ class AudioManager {
         this.music = new Audio('audio/music/PICO_NEON_FIESTA_RUSH_Game_Audio.ogg');
         this.music.loop = true;
         this.music.volume = .25;
-        this.sounds = {
+        this.sounds = this.createSounds();
+        this.sounds.snore.loop = true;
+        this.enabled = this.readMutePreference();
+    }
+
+    /**
+     * Ordnet vorhandene Audiodateien den Spielaktionen zu.
+     * @returns {Object} Die Soundeffekte.
+     */
+    createSounds() {
+        return {
             jump: this.createSound('audio/sfx/character/characterJump.ogg', .45),
             coin: this.createSound('audio/sfx/collectibles/collectSound.ogg', .55),
             bandit: this.createSound('audio/sfx/chicken/chickenDead.ogg', .55),
+            hurt: this.createSound('audio/sfx/character/characterDamage.ogg', .35),
+            snore: this.createSound('audio/sfx/character/characterSnoring.ogg', .28),
+            boss: this.createSound('audio/sfx/endboss/endbossApproach.ogg', .35),
+            bottle: this.createSound('audio/sfx/throwable/bottleBreak.ogg', .35),
         };
-        this.enabled = this.readMutePreference();
     }
 
     /**
@@ -62,12 +75,24 @@ class AudioManager {
     }
 
     /**
+     * Stoppt einen einzelnen Sound.
+     * @param {string} name - Name des Sounds
+     */
+    stopSound(name) {
+        const sound = this.sounds[name];
+        if (!sound) return;
+        sound.pause();
+        sound.currentTime = 0;
+    }
+
+    /**
      * Stoppt Musik und alle Sounds bei Pause, Ende oder Mute.
      * @param {boolean} forceStop - Ton sofort stoppen
      */
     updatePlayback(forceStop = false) {
         if (!this.enabled || GameState.isPaused || forceStop) return this.stopAll();
         this.music.play().catch(() => {});
+        if (world && world.character && world.character.isSleeping) this.playSound('snore');
     }
 
     /** Stoppt alle Tonquellen sofort. */

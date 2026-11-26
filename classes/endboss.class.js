@@ -29,6 +29,7 @@ class Endboss extends MovableObject {
         this.isDead = false;
         this.deadAt = 0;
         this.lastHitAt = 0;
+        this.wasNearPico = false;
         this.visualFilter = 'hue-rotate(235deg) saturate(1.6)';
     }
 
@@ -48,7 +49,10 @@ class Endboss extends MovableObject {
     update(dt, characterX) {
         if (this.isDead) return;
         const difference = characterX - this.x;
-        if (Math.abs(difference) > 440 || Math.abs(difference) < 95) return;
+        const near = Math.abs(difference) <= 440;
+        if (near && !this.wasNearPico) audioManager.playSound('boss');
+        this.wasNearPico = near;
+        if (!near || Math.abs(difference) < 95) return;
         this.x += Math.sign(difference) * 42 * dt;
         this.otherDirection = difference > 0;
     }

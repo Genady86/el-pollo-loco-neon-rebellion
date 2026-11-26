@@ -270,6 +270,7 @@ class Character extends MovableObject {
     /** Startet die Wartezeit wieder bei null. */
     resetIdleState() {
         const pico = this;
+        if (pico.isSleeping) audioManager.stopSound('snore');
         pico.idleSince = GameState.now();
         pico.isSleeping = false;
         pico.dancePlayed = false;
@@ -284,6 +285,7 @@ class Character extends MovableObject {
     updateIdleAnimation(now) {
         const pico = this;
         const idleFor = now - pico.idleSince;
+        if (idleFor >= 15000 && !pico.isSleeping) audioManager.playSound('snore');
         pico.isSleeping = idleFor >= 15000;
         if (pico.isSleeping) return this.showAnimation('sleep', pico.IMAGES_IDLE, now);
         if (!pico.dancePlayed && idleFor >= 10000) this.startDance(now);
