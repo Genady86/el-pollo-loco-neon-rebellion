@@ -1,74 +1,54 @@
-# El Pollo Loco – Neon Rebellion
+# El Pollo Loco - Neon Rebellion
 
 Mein Jump-and-Run-Spiel aus Modul 12 der Developer Akademie.
 
-## Das Spiel
+## Worum geht es?
 
-Ich steuere Pico durch Level 1 in Mexiko. Dabei sammle ich Muenzen und Flaschen, springe auf kleine Gegner und besiege den Endboss mit geworfenen Flaschen. An der Neon-Schmiede kann ich drei Muenzen gegen zwei Flaschen tauschen.
+Ich steuere Pico durch ein Level in Mexiko.
+Ich sammle Münzen und Flaschen und springe auf Gegner.
+Mit Flaschen kann ich den Endboss besiegen.
+An der Schmiede kann ich 3 Münzen gegen 2 Flaschen tauschen.
 
-## Spielen
+## So starte ich das Spiel
 
-1. Projektordner in VS Code oeffnen.
-2. `index.html` mit Live Server starten.
+1. Den Projektordner in VS Code öffnen.
+2. `index.html` mit Live Server öffnen.
 3. Im Browser auf **Spielen** klicken.
-
-Das Spiel braucht einen Browser mit JavaScript. Ein Build-Schritt und npm-Pakete sind nicht notwendig.
 
 ## Steuerung
 
-| Taste | Aktion |
+| Taste | Das passiert |
 | --- | --- |
-| A / D oder Pfeiltasten links / rechts | Laufen |
-| Leertaste oder Pfeil hoch | Springen |
+| A / D oder Pfeiltasten | Pico läuft |
+| Leertaste oder Pfeil hoch | Pico springt |
 | F | Flasche werfen |
 | E | Schmiede benutzen |
 
-Auf kleinen Bildschirmen gibt es auch Schaltflaechen fuer die Steuerung. Smartphones werden im Querformat verwendet.
+Auf dem Handy gibt es eigene Buttons. Das Spiel ist für das Querformat gedacht.
 
-## Meine Umsetzung
+## Wo finde ich was?
 
-- **HTML:** Seitenstruktur, Startmenue, Spielbereich und Ergebnisbildschirm in `index.html`.
-- **CSS:** Design und Anpassungen an verschiedene Bildschirmgroessen in `style.css` und `css/`.
-- **JavaScript / OOP:** Klassen, Vererbung und Spielregeln unter `classes/`.
-- **Canvas:** Bilder der Spielfiguren und der Spielwelt werden gezeichnet und immer wieder aktualisiert.
-- **Browser-Events:** Tastatur, Buttons und mobile Steuerung.
+- `index.html`: Die Seite mit den Buttons und dem Spielfeld.
+- `style.css` und `css/`: Das Aussehen des Spiels.
+- `script.js`: Hier wird das Spiel vorbereitet.
+- `levels/level1.js`: Gegner, Münzen und Flaschen im Level.
+- `classes/character.class.js`: Pico kann laufen, springen und Schaden bekommen.
+- `classes/chicken.class.js`: Die normalen und kleinen Gegner.
+- `classes/endboss.class.js`: Der Endboss.
+- `classes/world.class.js`: Verbindet die Teile des Spiels.
+- `classes/game-ui.class.js`: Startmenü, Buttons und Anzeigen.
+- `classes/audio-manager.class.js`: Musik und Geräusche.
+- `img/` und `audio/`: Bilder und Sounds.
 
-## Wichtige Klassen
+## Was habe ich dabei gelernt?
 
-| Datei | Aufgabe |
-| --- | --- |
-| `character.class.js` | Pico bewegen und steuern |
-| `chicken.class.js` / `small-chicken.class.js` | Kleine Gegner |
-| `endboss.class.js` | Endboss und Lebensenergie |
-| `world.class.js` | Spielwelt verbinden und Spielablauf steuern |
-| `world-renderer.class.js` | Canvas zeichnen |
-| `collision-manager.class.js` | Zusammenstoesse pruefen |
-| `projectile-manager.class.js` | Flaschen und Treffer |
-| `game-ui.class.js` | Menues, Buttons und Anzeigen |
-| `game-state.class.js` | Gemeinsamer Spielstatus |
-| `forge.class.js` | Neon-Schmiede |
+Ich habe mit HTML die Seite aufgebaut, mit CSS gestaltet und mit JavaScript das Spiel programmiert.
+Dabei übe ich Klassen, Funktionen, Tastatureingaben und das Zeichnen im Canvas.
 
-Der Einstieg ist `script.js`. Die erste Spielwelt wird mit `levels/level1.js` aufgebaut.
+## Vor der Abgabe
 
-## Pruefungen
+Das Spiel sollte einmal bis zum Sieg durchgespielt werden.
+Auch Ton und Steuerung auf einem echten Handy sollten geprüft werden.
 
-- JavaScript-Syntax aller JS-Dateien: **bestanden** (26.11.2026).
-- Referenzierte lokale Assets und HTML-Dateien: **keine fehlenden Pfade gefunden** (26.11.2026).
-- Siegbildschirm: auf einem Desktop-Screenshot sichtbar, Text und Buttons lesbar.
-- Neustart und Startseite: zuvor manuell erfolgreich getestet.
-- Bildschirmgroessen: fuenf vorherige Tests bestanden.
-- Start, Sieg, Game Over, Neustart und Startseite wurden im Browser getestet.
-- Ein vollstaendiger neuer Spieltest auf Desktop und Smartphone ist vor der endgueltigen Abgabe weiterhin erforderlich.
-
-## Bekannte offene Kontrollen
-
-- Die sieben Stellen mit `clamp()` und `:has()` wurden am 26.11.2026 durch einfache CSS-Werte und die Klasse `game-active` ersetzt. Die Darstellung muss weiterhin am echten Smartphone geprueft werden.
-- Vor Abgabe die Entwicklerkonsole, den kompletten Level-Durchlauf, Mobile-Querformat und Audio erneut kontrollieren.
-
-## Projektziel
-
-Ich nutze dieses Spiel, um objektorientierte Programmierung, Browser-Events und JavaScript zu ueben. Die Funktionsweise des Codes soll fuer mich erklaerbar bleiben.
-
-## Rechtliches
-
-Die Impressumsseite befindet sich unter `templates/impressum.html`. Vor einer oeffentlichen Veroeffentlichung muessen rechtliche Angaben und die Nutzungsrechte aller Bilder und Audiodateien geprueft werden.
+Das Impressum liegt unter `templates/impressum.html`.
+Vor einer öffentlichen Veröffentlichung prüfe ich die Rechte an Bildern und Sounds.
