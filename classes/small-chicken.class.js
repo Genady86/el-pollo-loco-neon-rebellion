@@ -1,5 +1,9 @@
 /** Zweiter Gegnertyp: kleiner, schneller, geringere Trefferflaeche. */
 class SmallChicken extends Chicken {
+    /**
+     * Erstellt ein Objekt der Klasse SmallChicken.
+     * @param {number} x - X-Position in Pixeln
+     */
     constructor(x) {
         super(x);
         this.width = 70;

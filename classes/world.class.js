@@ -1,5 +1,10 @@
 /** Hier laufen die Teile des Spiels zusammen. */
 class World {
+    /**
+     * Erstellt ein Objekt der Klasse World.
+     * @param {HTMLCanvasElement} canvas - Spielflaeche im Browser
+     * @param {Keyboard} keyboard - Status der Tastatur
+     */
     constructor(canvas, keyboard) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
@@ -27,7 +32,10 @@ class World {
         cancelAnimationFrame(this.frameId);
     }
 
-    /** Zeichnet das Spiel immer wieder neu. */
+    /**
+     * Zeichnet das Spiel immer wieder neu.
+     * @param {number} now - aktueller Zeitstempel
+     */
     draw(now) {
         if (this.disposed) return;
         const dt = this.lastFrameAt ? Math.min((now - this.lastFrameAt) / 1000, .05) : 0;
@@ -38,7 +46,10 @@ class World {
         this.frameId = requestAnimationFrame((time) => this.draw(time));
     }
 
-    /** Aktualisiert Pico, Gegner und die Spielwelt. */
+    /**
+     * Aktualisiert Pico, Gegner und die Spielwelt.
+     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     */
     update(dt) {
         this.character.update(dt);
         this.enemies.forEach((enemy) => enemy.update(dt, this.character.x));
@@ -73,7 +84,10 @@ class World {
         this.collisionManager.collectBottles();
     }
 
-    /** Prüft den Kontakt mit einem Gegner. */
+    /**
+     * Prüft den Kontakt mit einem Gegner.
+     * @param {Chicken} enemy - zu pruefender Gegner
+     */
     checkEnemyCollision(enemy) {
         this.collisionManager.checkEnemyCollision(enemy);
     }
@@ -83,12 +97,18 @@ class World {
         this.collisionManager.checkBossCollision();
     }
 
-    /** Prüft, ob Pico einen Gegner von oben trifft. */
+    /**
+     * Prüft, ob Pico einen Gegner von oben trifft.
+     * @param {Chicken} enemy - zu pruefender Gegner
+     */
     reportCollision(enemy) {
         this.collisionManager.reportCollision(enemy);
     }
 
-    /** Zieht Pico bei einem Treffer Leben ab. */
+    /**
+     * Zieht Pico bei einem Treffer Leben ab.
+     * @param {number} amount - Schadenspunkte
+     */
     damageCharacter(amount) {
         this.collisionManager.damageCharacter(amount);
     }
@@ -123,25 +143,49 @@ class World {
     /** Wirft eine Flasche. */
     throwBottle() { this.projectileManager.throwBottle(); }
 
-    /** Bewegt alle geworfenen Flaschen. */
+    /**
+     * Bewegt alle geworfenen Flaschen.
+     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     */
     updateProjectiles(dt) { this.projectileManager.updateProjectiles(dt); }
 
-    /** Prüft, ob eine Flasche etwas trifft. */
+    /**
+     * Prüft, ob eine Flasche etwas trifft.
+     * @param {ThrowableObject} bottle - geworfene Flasche
+     */
     checkProjectileHit(bottle) { this.projectileManager.checkProjectileHit(bottle); }
 
-    /** Trifft einen Gegner mit einer Flasche. */
+    /**
+     * Trifft einen Gegner mit einer Flasche.
+     * @param {ThrowableObject} bottle - geworfene Flasche
+     * @param {Chicken} enemy - zu pruefender Gegner
+     */
     hitEnemyWithBottle(bottle, enemy) { this.projectileManager.hitEnemyWithBottle(bottle, enemy); }
 
-    /** Trifft den Endboss mit einer Flasche. */
+    /**
+     * Trifft den Endboss mit einer Flasche.
+     * @param {ThrowableObject} bottle - geworfene Flasche
+     */
     hitBossWithBottle(bottle) { this.projectileManager.hitBossWithBottle(bottle); }
 
-    /** Lässt eine Flasche zerbrechen. */
+    /**
+     * Lässt eine Flasche zerbrechen.
+     * @param {ThrowableObject} bottle - geworfene Flasche
+     */
     breakBottle(bottle) { this.projectileManager.breakBottle(bottle); }
 
-    /** Zeigt kleine Effekte an. */
+    /**
+     * Zeigt kleine Effekte an.
+     * @param {number} x - X-Position in Pixeln
+     * @param {number} y - Y-Position in Pixeln
+     * @param {string} color - Farbe des Effekts
+     */
     emitParticles(x, y, color) { this.particleManager.emitParticles(x, y, color); }
 
-    /** Bewegt die kleinen Effekte. */
+    /**
+     * Bewegt die kleinen Effekte.
+     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     */
     updateParticles(dt) { this.particleManager.updateParticles(dt); }
 
     /** Zeigt einen Effekt beim Landen. */
@@ -154,12 +198,18 @@ class World {
         this.bossBar.setPercentage(this.endboss.energy);
     }
 
-    /** Zeigt den Boss-Balken erst in seiner Nähe. */
+    /**
+     * Zeigt den Boss-Balken erst in seiner Nähe.
+     * @returns {boolean} true, wenn die Boss-Anzeige eingeblendet werden soll.
+     */
     isBossVisible() {
         return !this.endboss.isDead && this.character.x > this.endboss.x - 680;
     }
 
-    /** Beendet das Spiel bei Sieg oder Niederlage. */
+    /**
+     * Beendet das Spiel bei Sieg oder Niederlage.
+     * @param {boolean} victory - true bei Sieg, false bei Game Over
+     */
     endGame(victory) {
         if (this.ended) return;
         this.ended = true;

@@ -13,13 +13,19 @@ class MovableObject {
     offsetRight = 0;
     isRemoved = false;
 
-    /** Laedt ein Sprite ueber den vorgegebenen relativen Pfad. */
+    /**
+     * Laedt ein Sprite ueber den vorgegebenen relativen Pfad.
+     * @param {string} path - Dateipfad
+     */
     loadImage(path) {
         this.img = new Image();
         this.img.src = path;
     }
 
-    /** Laedt alle Frames einmal in den Bildcache. */
+    /**
+     * Laedt alle Frames einmal in den Bildcache.
+     * @param {string[]} paths - Liste der Bildpfade
+     */
     loadImages(paths) {
         paths.forEach((path) => {
             const image = new Image();
@@ -28,7 +34,10 @@ class MovableObject {
         });
     }
 
-    /** Wechselt zum naechsten Frame. */
+    /**
+     * Wechselt zum naechsten Frame.
+     * @param {string[]} images - Bildpfade fuer die Animation
+     */
     playAnimation(images) {
         if (!images.length) return;
         const path = images[this.currentImage % images.length];
@@ -46,7 +55,11 @@ class MovableObject {
         };
     }
 
-    /** True, wenn sich zwei tatsaechliche Trefferflaechen schneiden. */
+    /**
+     * True, wenn sich zwei tatsaechliche Trefferflaechen schneiden.
+     * @param {MovableObject} other - anderes Objekt fuer den Vergleich
+     * @returns {boolean} true, wenn sich die Trefferflaechen ueberschneiden.
+     */
     isColliding(other) {
         const a = this.hitbox();
         const b = other.hitbox();

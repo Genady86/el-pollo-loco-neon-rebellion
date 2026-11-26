@@ -1,5 +1,9 @@
 /** Gibt Pico seine Startwerte. */
 class CharacterSetup {
+    /**
+     * Erstellt ein Objekt der Klasse CharacterSetup.
+     * @param {Character} character - Spielfigur Pico
+     */
     constructor(character) {
         this.character = character;
     }

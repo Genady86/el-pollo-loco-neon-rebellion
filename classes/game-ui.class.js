@@ -28,7 +28,10 @@ class GameUI {
         document.getElementById('home-screen').hidden = false;
     }
 
-    /** Zeigt Sieg oder Niederlage an. */
+    /**
+     * Zeigt Sieg oder Niederlage an.
+     * @param {boolean} victory - true bei Sieg, false bei Game Over
+     */
     static showResult(victory) {
         const dialog = document.getElementById('result-screen');
         document.getElementById('result-title').textContent = victory ? 'SIEG!' : 'GAME OVER';
@@ -39,7 +42,10 @@ class GameUI {
         GameControls.clearKeyboard();
     }
 
-    /** Zeigt Münzen, Flaschen und Leben an. */
+    /**
+     * Zeigt Münzen, Flaschen und Leben an.
+     * @param {World} game - aktuelle Spielwelt
+     */
     static updateHUD(game) {
         document.getElementById('coin-count').textContent =
             `${game.collectedCoins} / ${game.coins.length}`;
@@ -50,7 +56,10 @@ class GameUI {
         this.updateForgeHint(game);
     }
 
-    /** Zeigt verfügbare Münzen und Schmiedebereitschaft. */
+    /**
+     * Zeigt verfügbare Münzen und Schmiedebereitschaft.
+     * @param {World} game - aktuelle Spielwelt
+     */
     static updateForgeHint(game) {
         const element = document.getElementById('forge-status');
         if (!element || !game.forge) return;
@@ -62,7 +71,10 @@ class GameUI {
             : '⚒️ Schmiede: ' + available + '/3 verfügbare Münzen.';
     }
 
-    /** Zeigt einen Hinweis zur Schmiede. */
+    /**
+     * Zeigt einen Hinweis zur Schmiede.
+     * @param {string} message - Text der Meldung
+     */
     static setForgeStatus(message) {
         document.getElementById('forge-status').textContent = message;
     }

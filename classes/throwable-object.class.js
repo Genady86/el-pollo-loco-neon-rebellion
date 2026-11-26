@@ -1,5 +1,11 @@
 /** Geworfene Flasche mit waagerechter Bewegung und Gravitation. */
 class ThrowableObject extends MovableObject {
+    /**
+     * Erstellt ein Objekt der Klasse ThrowableObject.
+     * @param {number} x - X-Position in Pixeln
+     * @param {number} y - Y-Position in Pixeln
+     * @param {number} direction - Bewegungsrichtung
+     */
     constructor(x, y, direction) {
         super();
         this.x = x;
@@ -10,14 +16,20 @@ class ThrowableObject extends MovableObject {
         this.speedY = 340;
     }
 
-    /** Aktualisiert die Wurfparabel. */
+    /**
+     * Aktualisiert die Wurfparabel.
+     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     */
     update(dt) {
         this.x += this.speedX * dt;
         this.y -= this.speedY * dt;
         this.speedY -= 850 * dt;
     }
 
-    /** Visualisiert die Flugflasche. */
+    /**
+     * Visualisiert die Flugflasche.
+     * @param {CanvasRenderingContext2D} ctx - Zeichenflaeche des Canvas
+     */
     draw(ctx) {
         ctx.save();
         ctx.fillStyle = '#2de5d8';

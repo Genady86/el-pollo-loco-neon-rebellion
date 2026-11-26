@@ -1,10 +1,19 @@
 /** Zeigt Picos Bilder beim Laufen und Springen. */
 class CharacterAnimation {
+    /**
+     * Erstellt ein Objekt der Klasse CharacterAnimation.
+     * @param {Character} character - Spielfigur Pico
+     */
     constructor(character) {
         this.character = character;
     }
 
-    /** Erstellt die Namen der Bilddateien. */
+    /**
+     * Erstellt die Namen der Bilddateien.
+     * @param {string} prefix - Anfang des Bildpfads
+     * @param {number} count - Anzahl der Bilder
+     * @returns {string[]} Liste der Bildpfade fuer die Animation.
+     */
     imagePaths(prefix, count) {
         const paths = [];
         for (let i = 1; i <= count; i++) {
@@ -44,14 +53,22 @@ class CharacterAnimation {
         else this.updateIdleAnimation(now);
     }
 
-    /** Prüft, ob Pico hoch- oder runterfällt. */
+    /**
+     * Prüft, ob Pico hoch- oder runterfällt.
+     * @param {number} now - aktueller Zeitstempel
+     */
     selectAirAnimation(now) {
         const pico = this.character;
         if (pico.speedY > 0) this.showAnimation('jump', pico.IMAGES_JUMPING, now);
         else this.showAnimation('fall', pico.IMAGES_FALLING, now);
     }
 
-    /** Wechselt zum nächsten Bild. */
+    /**
+     * Wechselt zum nächsten Bild.
+     * @param {string} state - Name der Animation
+     * @param {string[]} images - Bildpfade fuer die Animation
+     * @param {number} now - aktueller Zeitstempel
+     */
     showAnimation(state, images, now) {
         const pico = this.character;
         if (pico.currentAnimation !== state) {
@@ -74,7 +91,10 @@ class CharacterAnimation {
         pico.currentAnimation = '';
     }
 
-    /** Pico tanzt nach 10 Sekunden und ruht nach 15 Sekunden. */
+    /**
+     * Pico tanzt nach 10 Sekunden und ruht nach 15 Sekunden.
+     * @param {number} now - aktueller Zeitstempel
+     */
     updateIdleAnimation(now) {
         const pico = this.character;
         const idleFor = now - pico.idleSince;
@@ -87,7 +107,10 @@ class CharacterAnimation {
         this.showAnimation('idle', pico.IMAGES_IDLE, now);
     }
 
-    /** Lässt Pico einmal tanzen. */
+    /**
+     * Lässt Pico einmal tanzen.
+     * @param {number} now - aktueller Zeitstempel
+     */
     startDance(now) {
         const pico = this.character;
         pico.dancePlayed = true;

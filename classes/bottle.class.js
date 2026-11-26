@@ -1,5 +1,10 @@
 /** Sammelbare Flasche. Wird ohne zusaetzliche Assets gezeichnet. */
 class Bottle extends MovableObject {
+    /**
+     * Erstellt ein Objekt der Klasse Bottle.
+     * @param {number} x - X-Position in Pixeln
+     * @param {number} y - Y-Position in Pixeln
+     */
     constructor(x, y = 365) {
         super();
         this.x = x;
@@ -10,7 +15,10 @@ class Bottle extends MovableObject {
         this.offsetRight = 4;
     }
 
-    /** Zeichnet eine deutliche orange-tuerkise Flasche. */
+    /**
+     * Zeichnet eine deutliche orange-tuerkise Flasche.
+     * @param {CanvasRenderingContext2D} ctx - Zeichenflaeche des Canvas
+     */
     draw(ctx) {
         ctx.save();
         ctx.translate(this.x, this.y);

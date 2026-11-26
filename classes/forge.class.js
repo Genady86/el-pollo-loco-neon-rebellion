@@ -1,4 +1,9 @@
 class Forge extends MovableObject {
+    /**
+     * Erstellt ein Objekt der Klasse Forge.
+     * @param {number} x - X-Position in Pixeln
+     * @param {number} y - Y-Position in Pixeln
+     */
     constructor(x, y) {
         super();
         // Position aus unserem Level uebernehmen

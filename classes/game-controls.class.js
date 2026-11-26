@@ -10,7 +10,11 @@ class GameControls {
         if (world) world.throwWasDown = false;
     }
 
-    /** Reagiert auf die Tasten am Computer. */
+    /**
+     * Reagiert auf die Tasten am Computer.
+     * @param {Event} event - Ereignis der Eingabe
+     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     */
     static handleKey(event, pressed) {
         const keys = { ArrowLeft: 'LEFT', KeyA: 'LEFT', ArrowRight: 'RIGHT',
             KeyD: 'RIGHT', Space: 'SPACE', ArrowUp: 'SPACE', KeyF: 'THROW' };
@@ -22,27 +26,41 @@ class GameControls {
         this.handleImmediateKey(key, pressed);
     }
 
-    /** Benutzt mit E die Schmiede. */
+    /**
+     * Benutzt mit E die Schmiede.
+     * @param {Event} event - Ereignis der Eingabe
+     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     */
     static handleForgeKey(event, pressed) {
         event.preventDefault();
         if (!pressed || event.repeat || !world || world.ended || GameState.isPaused) return;
         world.interactWithForge();
     }
 
-    /** Startet Springen oder Werfen. */
+    /**
+     * Startet Springen oder Werfen.
+     * @param {string} key - Taste oder Aktion
+     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     */
     static handleImmediateKey(key, pressed) {
         if (!world || world.ended || GameState.isPaused) return;
         if (key === 'THROW') this.tryThrow(pressed);
         if (key === 'SPACE') this.tryJump(pressed);
     }
 
-    /** Wirft mit F eine Flasche. */
+    /**
+     * Wirft mit F eine Flasche.
+     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     */
     static tryThrow(pressed) {
         if (pressed) world.checkThrowInput();
         else world.throwWasDown = false;
     }
 
-    /** Lässt Pico springen. */
+    /**
+     * Lässt Pico springen.
+     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     */
     static tryJump(pressed) {
         if (pressed) world.character.checkJump();
         else world.character.jumpKeyWasDown = false;
@@ -61,7 +79,12 @@ class GameControls {
         });
     }
 
-    /** Reagiert auf die Handy-Knöpfe. */
+    /**
+     * Reagiert auf die Handy-Knöpfe.
+     * @param {Event} event - Ereignis der Eingabe
+     * @param {string} key - Taste oder Aktion
+     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     */
     static touchKey(event, key, pressed) {
         event.preventDefault();
         if (key === 'FORGE') {

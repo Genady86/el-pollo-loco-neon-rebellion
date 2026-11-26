@@ -3,6 +3,10 @@
  * Die World behält Kamera, Spielschleife und Endzustand.
  */
 class CollisionManager {
+    /**
+     * Erstellt ein Objekt der Klasse CollisionManager.
+     * @param {World} world - aktuelle Spielwelt
+     */
     constructor(world) {
         this.world = world;
     }
@@ -39,7 +43,10 @@ class CollisionManager {
         });
     }
 
-    /** Normaler Gegner: Kopfsprung oder Seitenschaden. */
+    /**
+     * Normaler Gegner: Kopfsprung oder Seitenschaden.
+     * @param {Chicken} enemy - zu pruefender Gegner
+     */
     checkEnemyCollision(enemy) {
         if (enemy.isDead || enemy.isRemoved) return;
         const collision = this.world.character.isColliding(enemy);
@@ -54,7 +61,10 @@ class CollisionManager {
         if (world.character.isColliding(world.endboss)) this.damageCharacter(20);
     }
 
-    /** Nur gueltige Kopfspruenge besiegen normale Chicken. */
+    /**
+     * Nur gueltige Kopfspruenge besiegen normale Chicken.
+     * @param {Chicken} enemy - zu pruefender Gegner
+     */
     reportCollision(enemy) {
         const world = this.world;
         if (!(enemy instanceof Chicken) || !world.character.isStomping(enemy)) {
@@ -66,7 +76,10 @@ class CollisionManager {
         audioManager.playSound('bandit');
     }
 
-    /** Schaden mit einer Sekunde Trefferschutz. */
+    /**
+     * Schaden mit einer Sekunde Trefferschutz.
+     * @param {number} amount - Schadenspunkte
+     */
     damageCharacter(amount) {
         const world = this.world;
         if (GameState.now() - world.lastDamageAt < 1000) return;

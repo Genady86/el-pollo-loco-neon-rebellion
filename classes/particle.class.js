@@ -1,5 +1,11 @@
 /** Kleiner optionaler Effekt ohne Auswirkung auf die Treffermechanik. */
 class Particle {
+    /**
+     * Erstellt ein Objekt der Klasse Particle.
+     * @param {number} x - X-Position in Pixeln
+     * @param {number} y - Y-Position in Pixeln
+     * @param {string} color - Farbe des Effekts
+     */
     constructor(x, y, color) {
         this.x = x;
         this.y = y;
@@ -9,14 +15,20 @@ class Particle {
         this.opacity = 1;
     }
 
-    /** Bewegt die Partikel zeitabhaengig. */
+    /**
+     * Bewegt die Partikel zeitabhaengig.
+     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     */
     update(dt) {
         this.x += this.speedX * dt;
         this.y += this.speedY * dt;
         this.opacity = Math.max(0, this.opacity - dt * 2);
     }
 
-    /** Malt einen sanft ausblendenden Funken. */
+    /**
+     * Malt einen sanft ausblendenden Funken.
+     * @param {CanvasRenderingContext2D} ctx - Zeichenflaeche des Canvas
+     */
     draw(ctx) {
         ctx.save();
         ctx.globalAlpha = this.opacity;

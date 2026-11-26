@@ -1,5 +1,9 @@
 /** Legt die Startwerte für das Level fest. */
 class WorldSetup {
+    /**
+     * Erstellt ein Objekt der Klasse WorldSetup.
+     * @param {World} world - aktuelle Spielwelt
+     */
     constructor(world) {
         this.world = world;
     }

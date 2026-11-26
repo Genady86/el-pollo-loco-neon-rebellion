@@ -1,17 +1,29 @@
 /** Verwaltet die Partikeleffekte fuer Treffer und Landungen. */
 class ParticleManager {
+    /**
+     * Erstellt ein Objekt der Klasse ParticleManager.
+     * @param {World} world - aktuelle Spielwelt
+     */
     constructor(world) {
         this.world = world;
     }
 
-    /** Erstellt hoechstens 120 aktive Partikel. */
+    /**
+     * Erstellt hoechstens 120 aktive Partikel.
+     * @param {number} x - X-Position in Pixeln
+     * @param {number} y - Y-Position in Pixeln
+     * @param {string} color - Farbe des Effekts
+     */
     emitParticles(x, y, color) {
         const particles = this.world.particles;
         for (let i = 0; i < 8; i++) particles.push(new Particle(x, y, color));
         if (particles.length > 120) particles.splice(0, particles.length - 120);
     }
 
-    /** Aktualisiert Effekte und entfernt verblasste Partikel. */
+    /**
+     * Aktualisiert Effekte und entfernt verblasste Partikel.
+     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     */
     updateParticles(dt) {
         const world = this.world;
         world.particles.forEach((item) => item.update(dt));

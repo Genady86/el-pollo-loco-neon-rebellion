@@ -7,6 +7,10 @@ class Chicken extends MovableObject {
         'img/enemies/pollo-bandido/death/pollo-bandido-death-04-defeated.png',
     ];
 
+    /**
+     * Erstellt ein Objekt der Klasse Chicken.
+     * @param {number} x - X-Position in Pixeln
+     */
     constructor(x = 480) {
         super();
         this.loadImage('img/enemies/pollo-bandido-idle-01.png');
@@ -30,7 +34,11 @@ class Chicken extends MovableObject {
         this.offsetBottom = 15;
     }
 
-    /** Patrouilliert und blickt zu Pico, wenn er nah genug ist. */
+    /**
+     * Patrouilliert und blickt zu Pico, wenn er nah genug ist.
+     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * @param {number} picoX - X-Position von Pico
+     */
     update(dt, picoX) {
         if (this.isDead) return this.updateDeathAnimation();
         if (this.x < this.startX - 55) this.direction = 1;

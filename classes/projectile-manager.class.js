@@ -3,6 +3,10 @@
  * Alle Spielwerte bleiben in World, damit sich das Verhalten nicht aendert.
  */
 class ProjectileManager {
+    /**
+     * Erstellt ein Objekt der Klasse ProjectileManager.
+     * @param {World} world - aktuelle Spielwelt
+     */
     constructor(world) {
         this.world = world;
     }
@@ -28,7 +32,10 @@ class ProjectileManager {
         GameUI.updateHUD(world);
     }
 
-    /** Aktualisiert Flaschen und entfernt zerbrochene Objekte. */
+    /**
+     * Aktualisiert Flaschen und entfernt zerbrochene Objekte.
+     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     */
     updateProjectiles(dt) {
         const world = this.world;
         world.projectiles.forEach((bottle) => {
@@ -39,7 +46,10 @@ class ProjectileManager {
         world.projectiles = world.projectiles.filter((bottle) => !bottle.isRemoved);
     }
 
-    /** Prueft Rand, Hindernisse, Gegner und Endboss. */
+    /**
+     * Prueft Rand, Hindernisse, Gegner und Endboss.
+     * @param {ThrowableObject} bottle - geworfene Flasche
+     */
     checkProjectileHit(bottle) {
         const world = this.world;
         if (bottle.x < 0 || bottle.x > world.levelWidth || bottle.y > 450) return this.breakBottle(bottle);
@@ -50,14 +60,21 @@ class ProjectileManager {
         if (!world.endboss.isDead && bottle.isColliding(world.endboss)) this.hitBossWithBottle(bottle);
     }
 
-    /** Ein normaler Gegner stirbt nach einem Treffer. */
+    /**
+     * Ein normaler Gegner stirbt nach einem Treffer.
+     * @param {ThrowableObject} bottle - geworfene Flasche
+     * @param {Chicken} enemy - zu pruefender Gegner
+     */
     hitEnemyWithBottle(bottle, enemy) {
         enemy.die();
         this.breakBottle(bottle);
         audioManager.playSound('bandit');
     }
 
-    /** Verletzt den Boss und beendet das Level bei Sieg. */
+    /**
+     * Verletzt den Boss und beendet das Level bei Sieg.
+     * @param {ThrowableObject} bottle - geworfene Flasche
+     */
     hitBossWithBottle(bottle) {
         const world = this.world;
         const defeated = world.endboss.hit(20);
@@ -67,7 +84,10 @@ class ProjectileManager {
         if (defeated) world.endGame(true);
     }
 
-    /** Zerbricht die Flasche und erzeugt Funken. */
+    /**
+     * Zerbricht die Flasche und erzeugt Funken.
+     * @param {ThrowableObject} bottle - geworfene Flasche
+     */
     breakBottle(bottle) {
         bottle.isRemoved = true;
         this.world.emitParticles(bottle.x, bottle.y, '#54ffe6');

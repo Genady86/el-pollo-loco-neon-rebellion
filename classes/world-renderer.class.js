@@ -1,5 +1,9 @@
 /** Zeichnet Spielwelt, Parallax und HUD getrennt von der Spielphysik. */
 class WorldRenderer {
+    /**
+     * Erstellt ein Objekt der Klasse WorldRenderer.
+     * @param {World} world - aktuelle Spielwelt
+     */
     constructor(world) {
         this.world = world;
         this.ctx = world.ctx;
@@ -27,7 +31,13 @@ class WorldRenderer {
         this.drawFiestaLayer(this.fiestaVillage, 85, 355, .75);
     }
 
-    /** Zeichnet Bilder nebeneinander ohne Luecken. */
+    /**
+     * Zeichnet Bilder nebeneinander ohne Luecken.
+     * @param {HTMLImageElement} image - zu zeichnendes Bild
+     * @param {number} y - Y-Position in Pixeln
+     * @param {number} height - Hoehe in Pixeln
+     * @param {number} speed - Geschwindigkeit
+     */
     drawFiestaLayer(image, y, height, speed) {
         const width = image.naturalWidth * height / image.naturalHeight;
         const shift = (this.world.cameraX * speed) % width;
@@ -61,7 +71,11 @@ class WorldRenderer {
         this.drawObjects(world.particles, 1);
     }
 
-    /** Verschiebt Objekte um den passenden Kameraanteil. */
+    /**
+     * Verschiebt Objekte um den passenden Kameraanteil.
+     * @param {MovableObject[]} objects - Objekte der Spiellogik
+     * @param {number} factor - Geschwindigkeit des Hintergrunds
+     */
     drawObjects(objects, factor) {
         this.ctx.save();
         this.ctx.translate(-this.world.cameraX * factor, 0);
@@ -71,7 +85,10 @@ class WorldRenderer {
         this.ctx.restore();
     }
 
-    /** Objekte mit eigener draw-Methode zeichnen sich selbst. */
+    /**
+     * Objekte mit eigener draw-Methode zeichnen sich selbst.
+     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     */
     drawObject(object) {
         if (typeof object.draw === 'function') return object.draw(this.ctx);
         if (!this.ready(object)) return;
@@ -82,7 +99,10 @@ class WorldRenderer {
         this.ctx.restore();
     }
 
-    /** Blinkeffekt bei Schaden, lesbare Sleep-Markierung. */
+    /**
+     * Blinkeffekt bei Schaden, lesbare Sleep-Markierung.
+     * @param {Character} character - Spielfigur Pico
+     */
     applyCharacterEffects(character) {
         if (character.isHurt()) this.ctx.globalAlpha = .65;
         if (character.isDead) this.ctx.filter = 'grayscale(1)';
@@ -90,14 +110,20 @@ class WorldRenderer {
         if (character.isSleeping) this.drawSleepIndicator(character);
     }
 
-    /** Sleep-Hinweis bis eine passende Sprite-Serie eingebunden ist. */
+    /**
+     * Sleep-Hinweis bis eine passende Sprite-Serie eingebunden ist.
+     * @param {Character} character - Spielfigur Pico
+     */
     drawSleepIndicator(character) {
         this.ctx.fillStyle = '#def8ff';
         this.ctx.font = 'bold 22px Arial';
         this.ctx.fillText('Zzz', character.x + 55, character.y - 5);
     }
 
-    /** Zeichnet normale, schlafende und tote Figuren passend. */
+    /**
+     * Zeichnet normale, schlafende und tote Figuren passend.
+     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     */
     drawSprite(object) {
         const character = object === this.world.character;
         if (character && object.isSleeping) return this.drawSleepingSprite(object);
@@ -106,7 +132,10 @@ class WorldRenderer {
         this.drawWalkingSprite(object);
     }
 
-    /** Figuren koennen sich vor dem Laufen nach links spiegeln. */
+    /**
+     * Figuren koennen sich vor dem Laufen nach links spiegeln.
+     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     */
     drawWalkingSprite(object) {
         if (!object.otherDirection) {
             return this.ctx.drawImage(object.img, object.x, object.y, object.width, object.height);
@@ -116,7 +145,10 @@ class WorldRenderer {
         this.ctx.drawImage(object.img, 0, 0, object.width, object.height);
     }
 
-    /** Sleep-Animation: die vorhandene Figur liegt seitlich und atmet. */
+    /**
+     * Sleep-Animation: die vorhandene Figur liegt seitlich und atmet.
+     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     */
     drawSleepingSprite(object) {
         const breathe = 1 + .02 * Math.sin(performance.now() / 420);
         this.ctx.translate(object.x + 25, object.y + 135);
@@ -125,14 +157,21 @@ class WorldRenderer {
         this.ctx.drawImage(object.img, 0, 0, object.width, object.height);
     }
 
-    /** Todespose: Pico liegt dauerhaft am Boden. */
+    /**
+     * Todespose: Pico liegt dauerhaft am Boden.
+     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     */
     drawDefeatedSprite(object) {
         this.ctx.translate(object.x + 25, object.y + 130);
         this.ctx.rotate(-Math.PI / 2);
         this.ctx.drawImage(object.img, 0, 0, object.width, object.height);
     }
 
-    /** Verhindert Canvas-Fehler durch unvollstaendig geladene Assets. */
+    /**
+     * Verhindert Canvas-Fehler durch unvollstaendig geladene Assets.
+     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     * @returns {boolean} true, wenn das Bild fertig geladen ist.
+     */
     ready(object) {
         return Boolean(object.img && object.img.complete && object.img.naturalWidth > 0);
     }
