@@ -1,0 +1,101 @@
+/* Impressum: einfache Gestaltung passend zu Neon Rebellion */
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 28px 14px;
+    min-height: 100vh;
+    background: #101527;
+    color: #f4f2ff;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+.impressum-box {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid #8257c6;
+    border-radius: 12px;
+    background: #211c3d;
+}
+.game-name {
+    margin: 0;
+    color: #ffce65;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+h1 {
+    margin: 8px 0;
+    color: #41dfff;
+    font-size: 38px;
+}
+.subtitle {
+    margin-top: 0;
+    color: #d1c9e5;
+}
+h2 {
+    margin-top: 0;
+    color: #41dfff;
+    font-size: 23px;
+}
+h3 {
+    margin-bottom: 4px;
+    color: #ffce65;
+    font-size: 17px;
+}
+.details, .project-info {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #624f87;
+}
+.details p {
+    margin-top: 4px;
+}
+address {
+    font-style: normal;
+}
+.placeholder {
+    color: #ffce65;
+}
+.notice {
+    padding: 14px 18px;
+    border: 1px solid #d4a442;
+    border-radius: 8px;
+    background: #332a35;
+}
+.notice strong {
+    color: #ffce65;
+}
+.notice p {
+    margin: 6px 0 0;
+}
+.back-link {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 10px 18px;
+    border: 1px solid #41dfff;
+    border-radius: 8px;
+    color: white;
+    background: #284b72;
+    text-decoration: none;
+    font-weight: bold;
+}
+.back-link:hover, .back-link:focus {
+    background: #376b96;
+}
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+    .impressum-box {
+        padding: 18px;
+    }
+    h1 {
+        font-size: 30px;
+    }
+    h2 {
+        font-size: 21px;
+    }
+}

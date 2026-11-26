@@ -71,4 +71,4 @@ Ich nutze dieses Spiel, um objektorientierte Programmierung, Browser-Events und 
 
 ## Rechtliches
 
-Die Impressumsseite befindet sich unter `pages/impressum.html`. Vor einer oeffentlichen Veroeffentlichung muessen rechtliche Angaben und die Nutzungsrechte aller Bilder und Audiodateien geprueft werden.
+Die Impressumsseite befindet sich unter `templates/impressum.html`. Vor einer oeffentlichen Veroeffentlichung muessen rechtliche Angaben und die Nutzungsrechte aller Bilder und Audiodateien geprueft werden.
