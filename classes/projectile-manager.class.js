@@ -79,7 +79,7 @@ class ProjectileManager {
         const world = this.world;
         const defeated = world.endboss.hit(20);
         this.breakBottle(bottle);
-        audioManager.playSound('bandit');
+        audioManager.playSound('boss');
         GameUI.updateHUD(world);
         if (defeated) world.endGame(true);
     }

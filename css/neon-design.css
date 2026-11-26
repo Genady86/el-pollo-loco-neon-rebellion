@@ -89,6 +89,11 @@ body {
     border-radius: 16px;
     z-index: -1;
 }
+#home-screen {
+    background-image: linear-gradient(rgba(18, 15, 33, .82), rgba(18, 15, 33, .82)), url('../img/fiesta/dorf-klassisch.webp');
+    background-position: center;
+    background-size: cover;
+}
 .overlay-screen h2,
 .result-screen h2 {
     margin: 0 0 14px;

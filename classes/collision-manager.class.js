@@ -38,7 +38,7 @@ class CollisionManager {
             if (bottle.isRemoved || !world.character.isColliding(bottle)) return;
             bottle.isRemoved = true;
             world.bottleCount++;
-            audioManager.playSound('coin');
+            audioManager.playSound('pickupBottle');
             GameUI.updateHUD(world);
         });
     }

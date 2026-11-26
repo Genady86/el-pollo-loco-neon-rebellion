@@ -20,6 +20,7 @@ class AudioManager {
         return {
             jump: this.createSound('audio/sfx/character/characterJump.ogg', .45),
             coin: this.createSound('audio/sfx/collectibles/collectSound.ogg', .55),
+            pickupBottle: this.createSound('audio/sfx/collectibles/bottleCollectSound.ogg', .45),
             bandit: this.createSound('audio/sfx/chicken/chickenDead.ogg', .55),
             hurt: this.createSound('audio/sfx/character/characterDamage.ogg', .35),
             snore: this.createSound('audio/sfx/character/characterSnoring.ogg', .28),
