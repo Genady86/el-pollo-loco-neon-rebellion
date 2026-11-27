@@ -29,7 +29,7 @@ class World {
     dispose() {
         this.disposed = true;
         cancelAnimationFrame(this.frameId);
-        audioManager.stopSound('snore');
+        audioManager.stopAll();
     }
 
     /**
