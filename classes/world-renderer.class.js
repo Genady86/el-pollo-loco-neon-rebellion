@@ -7,10 +7,8 @@ class WorldRenderer {
     constructor(world) {
         this.world = world;
         this.ctx = world.ctx;
-        this.fiestaSky = new Image();
-        this.fiestaSky.src = 'img/fiesta/himmel-berge.webp';
         this.fiestaVillage = new Image();
-        this.fiestaVillage.src = 'img/fiesta/dorf-klassisch.webp';
+        this.fiestaVillage.src = 'img/fiesta/fiesta-village-neon-sunset.webp';
     }
 
     /** Reihenfolge der Ebenen bestimmt die Tiefenwirkung. */
@@ -26,9 +24,8 @@ class WorldRenderer {
     /** Zeigt unseren neuen Fiesta-Hintergrund. */
     drawBackground() {
         this.drawOldBackground();
-        if (!this.fiestaSky.naturalWidth || !this.fiestaVillage.naturalWidth) return;
-        this.drawFiestaLayer(this.fiestaSky, 0, 440, .1);
-        this.drawFiestaLayer(this.fiestaVillage, 85, 355, .75);
+        if (!this.fiestaVillage.naturalWidth) return;
+        this.drawFiestaLayer(this.fiestaVillage, 0, 480, .75);
     }
 
     /**
