@@ -40,6 +40,17 @@ body {
     background-attachment: fixed;
 }
 
+/* Neon-Mexiko nur auf der Startseite anzeigen. */
+body:not(.game-active) {
+    background: #10152c url('../img/fiesta/neon-mexiko-night.webp')
+        center center / cover no-repeat fixed;
+}
+
+/* Auf grossen Bildschirmen steht das Startmenue mittig. */
+@media (min-width: 900px) and (min-height: 650px) {
+    body:not(.game-active) { justify-content: center; }
+}
+
 .game-header {
     padding: 9px 4px;
 }
