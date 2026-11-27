@@ -215,6 +215,7 @@ class World {
         this.ended = true;
         if (!victory) this.character.die();
         audioManager.updatePlayback(true);
+        if (!victory) audioManager.playSound('dead');
         GameUI.showResult(victory);
     }
 

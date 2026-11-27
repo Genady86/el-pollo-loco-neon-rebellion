@@ -23,6 +23,7 @@ class AudioManager {
             pickupBottle: this.createSound('audio/sfx/collectibles/bottleCollectSound.ogg', .40),
             bandit: this.createSound('audio/sfx/chicken/chickenDead.ogg', .48),
             hurt: this.createSound('audio/sfx/character/characterDamage.ogg', .30),
+            dead: this.createSound('audio/sfx/character/characterDead.ogg', .40),
             snore: this.createSound('audio/sfx/character/characterSnoring.ogg', .24),
             boss: this.createSound('audio/sfx/endboss/endbossApproach.ogg', .30),
             bottle: this.createSound('audio/sfx/throwable/bottleBreak.ogg', .30),
