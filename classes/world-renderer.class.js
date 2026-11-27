@@ -8,7 +8,7 @@ class WorldRenderer {
         this.world = world;
         this.ctx = world.ctx;
         this.fiestaVillage = new Image();
-        this.fiestaVillage.src = 'img/fiesta/fiesta-village-neon-sunset.webp';
+        this.fiestaVillage.src = 'img/fiesta/fiesta-village-neon-grounded.webp';
     }
 
     /** Reihenfolge der Ebenen bestimmt die Tiefenwirkung. */
