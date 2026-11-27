@@ -151,7 +151,7 @@ class WorldRenderer {
      */
     drawSleepingSprite(object) {
         const breathe = 1 + .02 * Math.sin(performance.now() / 420);
-        this.ctx.translate(object.x + 25, object.y + 135);
+        this.ctx.translate(object.x + 25, object.y + 152);
         this.ctx.rotate(-Math.PI / 2);
         this.ctx.scale(breathe, 1);
         this.ctx.drawImage(object.img, 0, 0, object.width, object.height);
