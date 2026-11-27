@@ -38,8 +38,10 @@ class GameUI {
         document.getElementById('result-text').textContent = victory
             ? 'El Pollo Grande ist besiegt!'
             : 'Pico braucht einen neuen Versuch.';
+        dialog.className = victory ? 'result-screen is-victory' : 'result-screen is-defeat';
         dialog.hidden = false;
         GameControls.clearKeyboard();
+        document.getElementById('restart-btn').focus();
     }
 
     /**

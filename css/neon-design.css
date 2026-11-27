@@ -262,3 +262,69 @@ body:not(.game-active) {
 #result-screen p {
     font-size: 18px;
 }
+
+/* Eigene Hintergruende fuer Sieg und Niederlage. */
+#result-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 24px;
+    z-index: 40;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Deckt die Texte und Buttons ab, die bereits im Referenzbild sind. */
+#result-screen::before {
+    inset: auto;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(76vw, 980px);
+    height: 38dvh;
+    border: 2px solid #925cda;
+    background: #0f1024;
+    box-shadow: 0 0 28px rgba(149, 61, 220, 0.4);
+}
+
+#result-screen.is-victory {
+    background-image: url('../img/fiesta/win-festival.webp');
+}
+
+#result-screen.is-defeat {
+    background-image: url('../img/fiesta/game-over-rain.webp');
+}
+
+#result-screen.is-defeat::before {
+    height: 80dvh;
+    border-color: #52e9ff;
+    box-shadow: 0 0 22px rgba(82, 233, 255, 0.45);
+}
+
+#result-screen h2,
+#result-screen p,
+#result-screen .screen-actions {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+    #result-screen { padding: 8px; }
+    #result-screen::before { width: 86vw; height: 75dvh; }
+    #result-screen.is-defeat::before { height: 88dvh; }
+    #result-screen h2 { font-size: 30px; margin-bottom: 6px; }
+    #result-screen p { font-size: 14px; margin: 4px 0; }
+    #result-screen .screen-actions { margin: 8px 0; }
+    #result-screen .screen-actions button { min-height: 36px; padding: 6px 12px; }
+}
+
+/* Auf Smartphones im Hochformat bleibt der Drehhinweis sichtbar. */
+@media (orientation: portrait) and (pointer: coarse) {
+    #result-screen { z-index: 20; }
+}
