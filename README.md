@@ -9,6 +9,14 @@ Ich sammle Münzen und Flaschen und springe auf Gegner.
 Mit Flaschen kann ich den Endboss besiegen.
 An der Schmiede kann ich 3 Münzen gegen 2 Flaschen tauschen.
 
+## Meine zusätzlichen Ideen
+
+- Neon-Schmiede: Aus 3 Münzen werden 2 Flaschen.
+- Neon-Farben, ein eigenes Favicon und passende Spielmusik.
+- Pico kann nach einer Weile tanzen und schlafen.
+- Kleine Partikeleffekte bei Treffern und beim Werfen.
+- Touch-Buttons für Smartphones und Tablets im Querformat.
+
 ## So starte ich das Spiel
 
 1. Den Projektordner in VS Code öffnen.
