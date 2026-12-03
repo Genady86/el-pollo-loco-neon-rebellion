@@ -1,8 +1,8 @@
-/** Pico kann laufen, springen und Schaden bekommen. */
+/** Pico can walk, jump and take damage. */
 class Character extends MovableObject {
     /**
-     * Erstellt ein Objekt der Klasse Character.
-     * @param {Keyboard} keyboard - Status der Tastatur
+     * Creates Pico.
+     * @param {Keyboard} keyboard - Current keyboard state.
      */
     constructor(keyboard) {
         super();
@@ -14,8 +14,8 @@ class Character extends MovableObject {
     }
 
     /**
-     * Bewegt Pico und zeigt das passende Bild.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves Pico and updates the animation.
+     * @param {number} dt - Time in seconds.
      */
     update(dt) {
         if (this.isDead) return;
@@ -25,7 +25,7 @@ class Character extends MovableObject {
         this.updateAnimation();
     }
 
-    /** Pico springt nur, wenn er auf dem Boden steht. */
+    /** Checks if Pico can jump. */
     checkJump() {
         if (this.keyboard.SPACE && !this.jumpKeyWasDown && !this.isAboveGround()) {
             this.jump();
@@ -34,14 +34,14 @@ class Character extends MovableObject {
         this.jumpKeyWasDown = this.keyboard.SPACE;
     }
 
-    /** Gibt Pico Schwung nach oben. */
+    /** Makes Pico jump. */
     jump() {
         this.speedY = 640;
     }
 
     /**
-     * Zieht Pico nach dem Sprung wieder nach unten.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves Pico back to the ground.
+     * @param {number} dt - Time in seconds.
      */
     applyGravity(dt) {
         this.previousY = this.y;
@@ -56,27 +56,27 @@ class Character extends MovableObject {
     }
 
     /**
-     * Prüft, ob Pico in der Luft ist.
-     * @returns {boolean} true, wenn sich Pico ueber dem Boden befindet.
+     * Checks if Pico is in the air.
+     * @returns {boolean} True if Pico is in the air.
      */
     isAboveGround() {
         return this.y < this.groundY;
     }
 
     /**
-     * Bewegt Pico nach links oder rechts.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves Pico left or right.
+     * @param {number} dt - Time in seconds.
      */
     updateMovement(dt) {
         const direction = Number(this.keyboard.RIGHT) - Number(this.keyboard.LEFT);
         this.isMoving = direction !== 0;
-        if (this.isMoving) this.moveCharacter(direction * 300 * dt);
         if (this.isMoving || this.keyboard.SPACE || this.isAboveGround()) this.resetIdleState();
+        if (this.isMoving) this.moveCharacter(direction * 300 * dt);
     }
 
     /**
-     * Verhindert, dass Pico durch Hindernisse läuft.
-     * @param {number} step - Strecke der Bewegung
+     * Moves Pico if the path is clear.
+     * @param {number} step - Movement in pixels.
      */
     moveCharacter(step) {
         const nextX = Math.max(0, Math.min(this.levelWidth - this.width, this.x + step));
@@ -85,9 +85,9 @@ class Character extends MovableObject {
     }
 
     /**
-     * Prüft, ob der nächste Schritt möglich ist.
-     * @param {number} nextX - naechste X-Position
-     * @returns {boolean} true, wenn die neue Position nicht blockiert ist.
+     * Checks if the new position is clear.
+     * @param {number} nextX - New X position.
+     * @returns {boolean} True if the position is clear.
      */
     canMoveTo(nextX) {
         const oldX = this.x;
@@ -104,9 +104,9 @@ class Character extends MovableObject {
     }
 
     /**
-     * Misst, wie stark zwei Figuren sich berühren.
-     * @param {Obstacle} obstacle - Hindernis
-     * @returns {number} Breite der Ueberlappung in Pixeln.
+     * Measures the horizontal overlap.
+     * @param {Obstacle} obstacle - The obstacle.
+     * @returns {number} Overlap in pixels.
      */
     horizontalOverlap(obstacle) {
         const mine = this.hitbox();
@@ -115,9 +115,9 @@ class Character extends MovableObject {
     }
 
     /**
-     * Prüft, ob Pico auf einen Gegner springt.
-     * @param {Chicken} enemy - zu pruefender Gegner
-     * @returns {boolean} true, wenn Pico den Gegner von oben trifft.
+     * Checks if Pico lands on an enemy.
+     * @param {Chicken} enemy - The enemy.
+     * @returns {boolean} True if Pico lands on the enemy.
      */
     isStomping(enemy) {
         const top = enemy.y + enemy.offsetTop;
@@ -126,23 +126,21 @@ class Character extends MovableObject {
         return this.speedY < 0 && before <= top && now >= top && this.isColliding(enemy);
     }
 
-    /**
-     * Merkt sich, wann Pico getroffen wurde.
-     */
+    /** Starts the hurt state. */
     hit() {
         this.hurtUntil = GameState.now() + 850;
         this.resetIdleState();
     }
 
     /**
-     * Prüft, ob Pico gerade verletzt ist.
-     * @returns {boolean} true waehrend des Trefferschutzes.
+     * Checks if Pico is hurt.
+     * @returns {boolean} True while Pico is hurt.
      */
     isHurt() {
         return GameState.now() < this.hurtUntil;
     }
 
-    /** Stoppt Pico, wenn er keine Leben mehr hat. */
+    /** Stops Pico when his health is empty. */
     die() {
         this.isDead = true;
         this.speedY = 0;
@@ -150,7 +148,7 @@ class Character extends MovableObject {
         this.currentAnimation = 'death';
     }
 
-    /** Legt Picos Startposition und Sprungwerte fest. */
+    /** Sets the start position and jump values. */
     setupPosition() {
         const pico = this;
         pico.x = 90;
@@ -159,11 +157,12 @@ class Character extends MovableObject {
         pico.previousY = pico.y;
         pico.levelWidth = 2480;
         pico.obstacles = [];
+        pico.sleepBlockers = [];
         pico.speedY = 0;
         pico.acceleration = 1450;
     }
 
-    /** Setzt Pico am Anfang auf normal. */
+    /** Sets the start values. */
     setupState() {
         const pico = this;
         pico.jumpKeyWasDown = false;
@@ -175,7 +174,7 @@ class Character extends MovableObject {
         this.setupIdleState();
     }
 
-    /** Legt fest, wann Pico zuletzt gewartet hat. */
+    /** Sets the idle values. */
     setupIdleState() {
         const pico = this;
         pico.idleSince = GameState.now();
@@ -185,7 +184,7 @@ class Character extends MovableObject {
         pico.lastAnimationAt = 0;
     }
 
-    /** Legt fest, wo Pico getroffen werden kann. */
+    /** Sets the hitbox. */
     setupHitbox() {
         const pico = this;
         pico.offsetLeft = 25;
@@ -195,10 +194,10 @@ class Character extends MovableObject {
     }
 
     /**
-     * Erstellt die Namen der Bilddateien.
-     * @param {string} prefix - Anfang des Bildpfads
-     * @param {number} count - Anzahl der Bilder
-     * @returns {string[]} Liste der Bildpfade fuer die Animation.
+     * Builds the image paths.
+     * @param {string} prefix - Start of the image path.
+     * @param {number} count - Number of images.
+     * @returns {string[]} Image paths.
      */
     imagePaths(prefix, count) {
         const paths = [];
@@ -208,7 +207,7 @@ class Character extends MovableObject {
         return paths;
     }
 
-    /** Legt fest, welche Bilder Pico benutzt. */
+    /** Sets the animation image paths. */
     setImagePaths() {
         const pico = this;
         pico.IMAGES_WALKING = this.imagePaths('img/player/player-run-0', 6);
@@ -218,7 +217,7 @@ class Character extends MovableObject {
         pico.IMAGES_FALLING = this.imagePaths('img/player/fall/pico-fall-0', 3);
     }
 
-    /** Lädt alle Bilder für Picos Bewegungen. */
+    /** Loads all Pico images. */
     loadAllImages() {
         const pico = this;
         this.setImagePaths();
@@ -230,7 +229,7 @@ class Character extends MovableObject {
         pico.img = pico.imageCache[pico.IMAGES_IDLE[0]];
     }
 
-    /** Wählt das passende Bild für Pico aus. */
+    /** Selects the current animation. */
     updateAnimation() {
         const pico = this;
         const now = GameState.now();
@@ -240,8 +239,8 @@ class Character extends MovableObject {
     }
 
     /**
-     * Prüft, ob Pico hoch- oder runterfällt.
-     * @param {number} now - aktueller Zeitstempel
+     * Selects the jump or fall animation.
+     * @param {number} now - Current time in milliseconds.
      */
     selectAirAnimation(now) {
         const pico = this;
@@ -250,10 +249,10 @@ class Character extends MovableObject {
     }
 
     /**
-     * Wechselt zum nächsten Bild.
-     * @param {string} state - Name der Animation
-     * @param {string[]} images - Bildpfade fuer die Animation
-     * @param {number} now - aktueller Zeitstempel
+     * Shows the next animation frame.
+     * @param {string} state - Animation name.
+     * @param {string[]} images - Animation image paths.
+     * @param {number} now - Current time in milliseconds.
      */
     showAnimation(state, images, now) {
         const pico = this;
@@ -267,7 +266,7 @@ class Character extends MovableObject {
         pico.lastAnimationAt = now;
     }
 
-    /** Startet die Wartezeit wieder bei null. */
+    /** Resets the idle time. */
     resetIdleState() {
         const pico = this;
         if (pico.isSleeping) audioManager.stopSound('snore');
@@ -275,18 +274,16 @@ class Character extends MovableObject {
         pico.isSleeping = false;
         pico.dancePlayed = false;
         pico.danceSince = 0;
-        pico.currentAnimation = '';
     }
 
     /**
-     * Pico tanzt nach 10 Sekunden und ruht nach 15 Sekunden.
-     * @param {number} now - aktueller Zeitstempel
+     * Makes Pico dance or sleep after waiting.
+     * @param {number} now - Current time in milliseconds.
      */
     updateIdleAnimation(now) {
         const pico = this;
         const idleFor = now - pico.idleSince;
-        if (idleFor >= 15000 && !pico.isSleeping) audioManager.playSound('snore');
-        pico.isSleeping = idleFor >= 15000;
+        this.updateSleepState(idleFor);
         if (pico.isSleeping) return this.showAnimation('sleep', pico.IMAGES_IDLE, now);
         if (!pico.dancePlayed && idleFor >= 10000) this.startDance(now);
         if (pico.dancePlayed && now - pico.danceSince < 3000) {
@@ -295,9 +292,37 @@ class Character extends MovableObject {
         this.showAnimation('idle', pico.IMAGES_IDLE, now);
     }
 
+    /** Returns the hitbox for the current pose. */
+    hitbox() {
+        if (!this.isSleeping) return super.hitbox();
+        return { left: this.x - 7, right: this.x + 107,
+            top: this.y + 61, bottom: this.y + 132 };
+    }
+
+    /** Checks if there is enough space to sleep. */
+    canSleepHere() {
+        const previous = this.isSleeping;
+        this.isSleeping = true;
+        const blocked = this.sleepBlockers.some((object) =>
+            !object.isRemoved && !object.isDead && this.isColliding(object));
+        this.isSleeping = previous;
+        return !blocked && this.x >= 7 && this.x + 107 <= this.levelWidth;
+    }
+
     /**
-     * Lässt Pico einmal tanzen.
-     * @param {number} now - aktueller Zeitstempel
+     * Starts or stops sleeping.
+     * @param {number} idleFor - Idle time in milliseconds.
+     */
+    updateSleepState(idleFor) {
+        const sleeping = idleFor >= 15000 && this.canSleepHere();
+        if (sleeping && !this.isSleeping) audioManager.playSound('snore');
+        if (!sleeping && this.isSleeping) audioManager.stopSound('snore');
+        this.isSleeping = sleeping;
+    }
+
+    /**
+     * Starts the dance animation.
+     * @param {number} now - Current time in milliseconds.
      */
     startDance(now) {
         const pico = this;

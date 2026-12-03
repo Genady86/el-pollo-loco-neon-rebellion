@@ -1,8 +1,6 @@
-/** Musik und Sounds; Mute-Status bleibt in Local Storage erhalten. */
+/** Handles music and sound effects. */
 class AudioManager {
-    /**
-     * Erstellt ein Objekt der Klasse AudioManager.
-     */
+    /** Creates the audio manager. */
     constructor() {
         this.music = new Audio('audio/music/PICO_NEON_FIESTA_RUSH_Game_Audio.ogg');
         this.music.loop = true;
@@ -13,8 +11,8 @@ class AudioManager {
     }
 
     /**
-     * Ordnet vorhandene Audiodateien den Spielaktionen zu.
-     * @returns {Object} Die Soundeffekte.
+     * Creates the game sounds.
+     * @returns {Object} Game sounds.
      */
     createSounds() {
         return {
@@ -31,8 +29,8 @@ class AudioManager {
     }
 
     /**
-     * Liest die vorige Benutzereinstellung robust ein.
-     * @returns {boolean} true, wenn die Soundausgabe eingeschaltet ist.
+     * Reads the saved sound setting.
+     * @returns {boolean} True if sound is enabled.
      */
     readMutePreference() {
         try { return localStorage.getItem('epl-sound-enabled') === 'true'; }
@@ -40,8 +38,8 @@ class AudioManager {
     }
 
     /**
-     * Speichert den Soundzustand.
-     * @param {boolean} enabled - Ton einschalten oder ausschalten
+     * Turns sound on or off.
+     * @param {boolean} enabled - True if sound is on.
      */
     setEnabled(enabled) {
         this.enabled = Boolean(enabled);
@@ -51,10 +49,10 @@ class AudioManager {
     }
 
     /**
-     * Erzeugt Sounds aus vorhandenen Projektdateien.
-     * @param {string} path - Dateipfad
-     * @param {number} volume - Lautstaerke von 0 bis 1
-     * @returns {HTMLAudioElement} Geladenes Audioelement fuer den Sound.
+     * Creates an audio element.
+     * @param {string} path - Image or sound path.
+     * @param {number} volume - Volume from 0 to 1.
+     * @returns {HTMLAudioElement} The audio element.
      */
     createSound(path, volume) {
         const sound = new Audio(path);
@@ -64,8 +62,8 @@ class AudioManager {
     }
 
     /**
-     * Spielt benannte Effekte nur bei aktivem Sound ab.
-     * @param {string} name - Name des Sounds
+     * Plays a sound if sound is enabled.
+     * @param {string} name - Sound name.
      */
     playSound(name) {
         if (!this.enabled || GameState.isPaused) return;
@@ -77,8 +75,8 @@ class AudioManager {
     }
 
     /**
-     * Stoppt einen einzelnen Sound.
-     * @param {string} name - Name des Sounds
+     * Stops one sound.
+     * @param {string} name - Sound name.
      */
     stopSound(name) {
         const sound = this.sounds[name];
@@ -88,8 +86,8 @@ class AudioManager {
     }
 
     /**
-     * Stoppt Musik und alle Sounds bei Pause, Ende oder Mute.
-     * @param {boolean} forceStop - Ton sofort stoppen
+     * Stops sounds when the game is paused or over.
+     * @param {boolean} forceStop - True to stop sound.
      */
     updatePlayback(forceStop = false) {
         if (!this.enabled || GameState.isPaused || forceStop) return this.stopAll();
@@ -97,7 +95,7 @@ class AudioManager {
         if (world && world.character && world.character.isSleeping) this.playSound('snore');
     }
 
-    /** Stoppt alle Tonquellen sofort. */
+    /** Stops all sounds. */
     stopAll() {
         this.music.pause();
         Object.values(this.sounds).forEach((sound) => {

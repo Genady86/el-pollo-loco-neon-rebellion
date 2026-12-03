@@ -1,8 +1,8 @@
-/** Zeichnet Spielwelt, Parallax und HUD getrennt von der Spielphysik. */
+/** Draws the game world. */
 class WorldRenderer {
     /**
-     * Erstellt ein Objekt der Klasse WorldRenderer.
-     * @param {World} world - aktuelle Spielwelt
+     * Creates the renderer.
+     * @param {World} world - Current game world.
      */
     constructor(world) {
         this.world = world;
@@ -11,7 +11,7 @@ class WorldRenderer {
         this.fiestaVillage.src = 'img/fiesta/fiesta-village-neon-grounded.webp';
     }
 
-    /** Reihenfolge der Ebenen bestimmt die Tiefenwirkung. */
+    /** Draws the game layers. */
     draw() {
         const world = this.world;
         this.ctx.clearRect(0, 0, world.canvas.width, world.canvas.height);
@@ -21,7 +21,7 @@ class WorldRenderer {
         this.drawStatusBars();
     }
 
-    /** Zeigt unseren neuen Fiesta-Hintergrund. */
+    /** Draws the background. */
     drawBackground() {
         this.drawOldBackground();
         if (!this.fiestaVillage.naturalWidth) return;
@@ -29,11 +29,11 @@ class WorldRenderer {
     }
 
     /**
-     * Zeigt einen Bildausschnitt ohne wiederholte Bildnaht.
-     * @param {HTMLImageElement} image - Bild fuer die Hintergrundebene
-     * @param {number} y - Y-Position in Pixeln
-     * @param {number} height - Hoehe in Pixeln
-     * @param {number} speed - Wie weit der Ausschnitt wandert
+     * Draws a part of the background.
+     * @param {HTMLImageElement} image - Background image.
+     * @param {number} y - Y position in pixels.
+     * @param {number} height - Height in pixels.
+     * @param {number} speed - Movement speed.
      */
     drawFiestaLayer(image, y, height, speed) {
         const canvasWidth = this.world.canvas.width;
@@ -46,7 +46,7 @@ class WorldRenderer {
             0, y, canvasWidth, height);
     }
 
-    /** Drei 720px-Hintergrundbilder wiederholen sich ohne Luecke. */
+    /** Draws the repeating background. */
     drawOldBackground() {
         const images = this.world.backgroundObjects;
         const camera = this.world.cameraX * .75;
@@ -58,11 +58,12 @@ class WorldRenderer {
         }
     }
 
-    /** Alle Gameplay-Objekte benutzen die normale Weltkamera. */
+    /** Draws the level objects. */
     drawForeground() {
         const world = this.world;
         this.drawObjects([world.forge], 1);
         this.drawObjects(world.coins, 1);
+        this.drawObjects(world.hearts, 1);
         this.drawObjects(world.bottles, 1);
         this.drawObjects(world.obstacles, 1);
         this.drawObjects(world.enemies, 1);
@@ -72,9 +73,9 @@ class WorldRenderer {
     }
 
     /**
-     * Verschiebt Objekte um den passenden Kameraanteil.
-     * @param {MovableObject[]} objects - Objekte der Spiellogik
-     * @param {number} factor - Geschwindigkeit des Hintergrunds
+     * Draws objects with the camera offset.
+     * @param {MovableObject[]} objects - Objects to draw.
+     * @param {number} factor - Camera movement factor.
      */
     drawObjects(objects, factor) {
         this.ctx.save();
@@ -86,8 +87,8 @@ class WorldRenderer {
     }
 
     /**
-     * Objekte mit eigener draw-Methode zeichnen sich selbst.
-     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     * Draws one object.
+     * @param {MovableObject} object - Game object.
      */
     drawObject(object) {
         if (typeof object.draw === 'function') return object.draw(this.ctx);
@@ -100,8 +101,8 @@ class WorldRenderer {
     }
 
     /**
-     * Blinkeffekt bei Schaden, lesbare Sleep-Markierung.
-     * @param {Character} character - Spielfigur Pico
+     * Shows hurt and sleep effects.
+     * @param {Character} character - Pico.
      */
     applyCharacterEffects(character) {
         if (character.isHurt()) this.ctx.globalAlpha = .65;
@@ -111,18 +112,18 @@ class WorldRenderer {
     }
 
     /**
-     * Sleep-Hinweis bis eine passende Sprite-Serie eingebunden ist.
-     * @param {Character} character - Spielfigur Pico
+     * Shows the sleep symbol.
+     * @param {Character} character - Pico.
      */
     drawSleepIndicator(character) {
         this.ctx.fillStyle = '#def8ff';
         this.ctx.font = 'bold 22px Arial';
-        this.ctx.fillText('Zzz', character.x + 55, character.y - 5);
+        this.ctx.fillText('Zzz', character.x + 35, character.y + 45);
     }
 
     /**
-     * Zeichnet normale, schlafende und tote Figuren passend.
-     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     * Draws the current pose.
+     * @param {MovableObject} object - Game object.
      */
     drawSprite(object) {
         const character = object === this.world.character;
@@ -133,8 +134,8 @@ class WorldRenderer {
     }
 
     /**
-     * Figuren koennen sich vor dem Laufen nach links spiegeln.
-     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     * Draws the image in the correct direction.
+     * @param {MovableObject} object - Game object.
      */
     drawWalkingSprite(object) {
         if (!object.otherDirection) {
@@ -146,20 +147,20 @@ class WorldRenderer {
     }
 
     /**
-     * Sleep-Animation: die vorhandene Figur liegt seitlich und atmet.
-     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     * Draws the sleeping pose.
+     * @param {MovableObject} object - Game object.
      */
     drawSleepingSprite(object) {
         const breathe = 1 + .02 * Math.sin(performance.now() / 420);
-        this.ctx.translate(object.x + 25, object.y + 152);
+        this.ctx.translate(object.x - 28, object.y + 151);
         this.ctx.rotate(-Math.PI / 2);
         this.ctx.scale(breathe, 1);
         this.ctx.drawImage(object.img, 0, 0, object.width, object.height);
     }
 
     /**
-     * Todespose: Pico liegt dauerhaft am Boden.
-     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
+     * Draws the defeated pose.
+     * @param {MovableObject} object - Game object.
      */
     drawDefeatedSprite(object) {
         this.ctx.translate(object.x + 25, object.y + 130);
@@ -168,15 +169,15 @@ class WorldRenderer {
     }
 
     /**
-     * Verhindert Canvas-Fehler durch unvollstaendig geladene Assets.
-     * @param {MovableObject} object - zu zeichnendes oder pruefendes Objekt
-     * @returns {boolean} true, wenn das Bild fertig geladen ist.
+     * Checks if the image is ready.
+     * @param {MovableObject} object - Game object.
+     * @returns {boolean} True if the image is ready.
      */
     ready(object) {
         return Boolean(object.img && object.img.complete && object.img.naturalWidth > 0);
     }
 
-    /** Statusbars bleiben beim Scrollen an ihrer Bildschirmposition. */
+    /** Draws the status bars. */
     drawStatusBars() {
         this.world.playerBar.draw(this.ctx);
         this.world.bottleBar.draw(this.ctx);

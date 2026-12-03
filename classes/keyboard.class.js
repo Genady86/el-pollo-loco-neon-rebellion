@@ -1,4 +1,4 @@
-/** Speichert, welche Tasten gerade gedrueckt sind. */
+/** Stores the pressed keys. */
 class Keyboard {
     LEFT = false;
     RIGHT = false;

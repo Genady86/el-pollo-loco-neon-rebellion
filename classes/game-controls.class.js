@@ -1,6 +1,6 @@
-/** Liest die Tastatur und die Handy-Knöpfe. */
+/** Handles keyboard and touch controls. */
 class GameControls {
-    /** Setzt alle Tasten zurück. */
+    /** Releases all keys. */
     static clearKeyboard() {
         keyboard.LEFT = false;
         keyboard.RIGHT = false;
@@ -11,9 +11,9 @@ class GameControls {
     }
 
     /**
-     * Reagiert auf die Tasten am Computer.
-     * @param {Event} event - Ereignis der Eingabe
-     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     * Handles keyboard input.
+     * @param {Event} event - Input event.
+     * @param {boolean} pressed - True if the key is pressed.
      */
     static handleKey(event, pressed) {
         const keys = { ArrowLeft: 'LEFT', KeyA: 'LEFT', ArrowRight: 'RIGHT',
@@ -27,9 +27,9 @@ class GameControls {
     }
 
     /**
-     * Benutzt mit E die Schmiede.
-     * @param {Event} event - Ereignis der Eingabe
-     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     * Uses the forge with E.
+     * @param {Event} event - Input event.
+     * @param {boolean} pressed - True if the key is pressed.
      */
     static handleForgeKey(event, pressed) {
         event.preventDefault();
@@ -38,9 +38,9 @@ class GameControls {
     }
 
     /**
-     * Startet Springen oder Werfen.
-     * @param {string} key - Taste oder Aktion
-     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     * Handles jump and throw input.
+     * @param {string} key - Key or action.
+     * @param {boolean} pressed - True if the key is pressed.
      */
     static handleImmediateKey(key, pressed) {
         if (!world || world.ended || GameState.isPaused) return;
@@ -49,8 +49,8 @@ class GameControls {
     }
 
     /**
-     * Wirft mit F eine Flasche.
-     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     * Throws a bottle.
+     * @param {boolean} pressed - True if the key is pressed.
      */
     static tryThrow(pressed) {
         if (pressed) world.checkThrowInput();
@@ -58,15 +58,15 @@ class GameControls {
     }
 
     /**
-     * Lässt Pico springen.
-     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     * Makes Pico jump.
+     * @param {boolean} pressed - True if the key is pressed.
      */
     static tryJump(pressed) {
         if (pressed) world.character.checkJump();
         else world.character.jumpKeyWasDown = false;
     }
 
-    /** Aktiviert die Knöpfe auf dem Handy. */
+    /** Connects the touch buttons. */
     static bindTouch() {
         document.querySelectorAll('[data-key]').forEach((button) => {
             const key = button.dataset.key;
@@ -80,10 +80,10 @@ class GameControls {
     }
 
     /**
-     * Reagiert auf die Handy-Knöpfe.
-     * @param {Event} event - Ereignis der Eingabe
-     * @param {string} key - Taste oder Aktion
-     * @param {boolean} pressed - ob die Taste gedrueckt ist
+     * Handles touch input.
+     * @param {Event} event - Input event.
+     * @param {string} key - Key or action.
+     * @param {boolean} pressed - True if the key is pressed.
      */
     static touchKey(event, key, pressed) {
         event.preventDefault();
@@ -97,7 +97,7 @@ class GameControls {
         this.handleImmediateKey(key, pressed);
     }
 
-    /** Schaltet die Tastatursteuerung ein. */
+    /** Starts the controls. */
     static init() {
         this.bindTouch();
         window.addEventListener('keydown', (event) => this.handleKey(event, true));

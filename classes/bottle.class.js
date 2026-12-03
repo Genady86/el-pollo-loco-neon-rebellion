@@ -1,9 +1,9 @@
-/** Sammelbare Flasche. Wird ohne zusaetzliche Assets gezeichnet. */
+/** A salsa bottle that Pico can collect. */
 class Bottle extends MovableObject {
     /**
-     * Erstellt ein Objekt der Klasse Bottle.
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
+     * Creates a bottle.
+     * @param {number} x - X position.
+     * @param {number} y - Y position.
      */
     constructor(x, y = 365) {
         super();
@@ -13,23 +13,6 @@ class Bottle extends MovableObject {
         this.height = 58;
         this.offsetLeft = 4;
         this.offsetRight = 4;
-    }
-
-    /**
-     * Zeichnet eine deutliche orange-tuerkise Flasche.
-     * @param {CanvasRenderingContext2D} ctx - Zeichenflaeche des Canvas
-     */
-    draw(ctx) {
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.fillStyle = '#19dbe5';
-        ctx.fillRect(10, 3, 10, 16);
-        ctx.fillStyle = '#ffb52e';
-        ctx.fillRect(4, 17, 22, 37);
-        ctx.fillStyle = '#7b311d';
-        ctx.fillRect(8, 0, 14, 6);
-        ctx.fillStyle = '#fff4c8';
-        ctx.fillRect(7, 29, 16, 9);
-        ctx.restore();
+        this.loadImage('img/collectibles/salsa-bottle.svg');
     }
 }

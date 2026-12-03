@@ -1,9 +1,9 @@
-/** Hier laufen die Teile des Spiels zusammen. */
+/** Connects the game objects and game loop. */
 class World {
     /**
-     * Erstellt ein Objekt der Klasse World.
-     * @param {HTMLCanvasElement} canvas - Spielflaeche im Browser
-     * @param {Keyboard} keyboard - Status der Tastatur
+     * Creates the game world.
+     * @param {HTMLCanvasElement} canvas - Game canvas.
+     * @param {Keyboard} keyboard - Current keyboard state.
      */
     constructor(canvas, keyboard) {
         this.canvas = canvas;
@@ -18,14 +18,14 @@ class World {
         this.prepareGame();
     }
 
-    /** Erstellt die drei Manager fuer die Spielwelt. */
+    /** Creates the game managers. */
     setupManagers() {
         this.collisionManager = new CollisionManager(this);
         this.projectileManager = new ProjectileManager(this);
         this.particleManager = new ParticleManager(this);
     }
 
-    /** Stoppt die alte Spielrunde. */
+    /** Stops the current game. */
     dispose() {
         this.disposed = true;
         cancelAnimationFrame(this.frameId);
@@ -33,8 +33,8 @@ class World {
     }
 
     /**
-     * Zeichnet das Spiel immer wieder neu.
-     * @param {number} now - aktueller Zeitstempel
+     * Draws and updates each frame.
+     * @param {number} now - Current time in milliseconds.
      */
     draw(now) {
         if (this.disposed) return;
@@ -47,13 +47,15 @@ class World {
     }
 
     /**
-     * Aktualisiert Pico, Gegner und die Spielwelt.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Updates the game world.
+     * @param {number} dt - Time in seconds.
      */
     update(dt) {
+        if (this.endboss.isDead) return this.finishBoss(dt);
         this.character.update(dt);
         this.enemies.forEach((enemy) => enemy.update(dt, this.character.x));
-        this.endboss.update(dt, this.character.x);
+        this.endboss.update(dt, this);
+        this.updateDrops(dt);
         this.clouds.forEach((cloud) => cloud.update(dt, this.levelWidth));
         this.checkCollisions();
         this.checkThrowInput();
@@ -63,57 +65,107 @@ class World {
         this.updateBars();
     }
 
-    /** Die Kamera folgt Pico durch das Level. */
+
+    /**
+     * Moves the dropped coins and hearts.
+     * @param {number} dt - Time in seconds.
+     */
+    updateDrops(dt) {
+        this.coins.forEach((coin) => coin.update(dt));
+        this.hearts.forEach((heart) => heart.update(dt));
+    }
+
+    /**
+     * Adds a coin or heart near the boss.
+     * @param {Endboss} boss - The boss.
+     * @param {boolean} heart - True for a heart.
+     */
+    dropBossItem(boss, heart) {
+        if (this.ended || boss.isDead || GameState.isPaused) return;
+        if (heart && !this.canDropHeart()) return;
+        if (!heart && !this.canDropCoin()) return;
+        const x = Math.max(1835, Math.min(this.levelWidth - 45, boss.x - 25 - boss.dropCount * 40));
+        const y = boss.y + 65;
+        const item = heart ? new HealthPack(x, y) : new Coin(x, y);
+        item.bossDrop = true;
+        item.startDrop();
+        if (heart) this.hearts.push(item);
+        else this.coins.push(item);
+        GameUI.updateHUD(this);
+    }
+
+    /** @returns {boolean} True if Pico needs a heart. */
+    canDropHeart() {
+        return this.energy <= 80 && !this.hearts.some((heart) => !heart.isRemoved);
+    }
+
+    /** @returns {boolean} True if Pico needs more coins. */
+    canDropCoin() {
+        const available = this.collectedCoins - this.coinsSpent;
+        const dropped = this.coins.filter((coin) => coin.bossDrop && !coin.isRemoved);
+        return available < 3 && this.bottleCount < 5 && dropped.length < 3;
+    }
+
+    /**
+     * Waits for the final boss animation before showing victory.
+     * @param {number} dt - Time in seconds.
+     */
+    finishBoss(dt) {
+        this.endboss.update(dt, this);
+        if (this.endboss.deathDone) this.endGame(true);
+    }
+
+    /** The camera follows Pico. */
     updateCamera() {
         const center = this.character.x + this.character.width / 2 - this.canvas.width / 2;
         this.cameraX = Math.max(0, Math.min(center, this.levelWidth - this.canvas.width));
     }
 
-    /** Lässt die Zusammenstöße prüfen. */
+    /** Checks collisions. */
     checkCollisions() {
         this.collisionManager.checkCollisions();
     }
 
-    /** Lässt eingesammelte Münzen prüfen. */
+    /** Collects coins. */
     collectCoins() {
         this.collisionManager.collectCoins();
     }
 
-    /** Lässt eingesammelte Flaschen prüfen. */
+    /** Collects bottles. */
     collectBottles() {
         this.collisionManager.collectBottles();
     }
 
     /**
-     * Prüft den Kontakt mit einem Gegner.
-     * @param {Chicken} enemy - zu pruefender Gegner
+     * Checks contact with an enemy.
+     * @param {Chicken} enemy - The enemy.
      */
     checkEnemyCollision(enemy) {
         this.collisionManager.checkEnemyCollision(enemy);
     }
 
-    /** Prüft den Kontakt mit dem Endboss. */
+    /** Checks contact with the boss. */
     checkBossCollision() {
         this.collisionManager.checkBossCollision();
     }
 
     /**
-     * Prüft, ob Pico einen Gegner von oben trifft.
-     * @param {Chicken} enemy - zu pruefender Gegner
+     * Handles enemy collisions.
+     * @param {Chicken} enemy - The enemy.
      */
     reportCollision(enemy) {
         this.collisionManager.reportCollision(enemy);
     }
 
     /**
-     * Zieht Pico bei einem Treffer Leben ab.
-     * @param {number} amount - Schadenspunkte
+     * Damages Pico.
+     * @param {number} amount - Health points.
      */
     damageCharacter(amount) {
         this.collisionManager.damageCharacter(amount);
     }
 
-    /** Prüft Entfernung und verfügbare Münzen. */
+    /** Checks the distance and available coins. */
     interactWithForge() {
         if (!this.forge || this.ended || GameState.isPaused) return;
         const center = this.character.x + this.character.width / 2;
@@ -127,7 +179,7 @@ class World {
         this.craftBottles();
     }
 
-    /** Tauscht drei Münzen gegen zwei Flaschen. */
+    /** Trades three coins for two bottles. */
     craftBottles() {
         this.coinsSpent += this.forge.price;
         this.bottleCount += 2;
@@ -137,61 +189,61 @@ class World {
         GameUI.setForgeStatus('⚒️ Geschmiedet! +2 Flaschen, 3 Münzen eingesetzt.');
     }
 
-    /** Prüft, ob Pico eine Flasche werfen will. */
+    /** Checks throw input. */
     checkThrowInput() { this.projectileManager.checkThrowInput(); }
 
-    /** Wirft eine Flasche. */
+    /** Throws a bottle. */
     throwBottle() { this.projectileManager.throwBottle(); }
 
     /**
-     * Bewegt alle geworfenen Flaschen.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves thrown bottles.
+     * @param {number} dt - Time in seconds.
      */
     updateProjectiles(dt) { this.projectileManager.updateProjectiles(dt); }
 
     /**
-     * Prüft, ob eine Flasche etwas trifft.
-     * @param {ThrowableObject} bottle - geworfene Flasche
+     * Checks a bottle hit.
+     * @param {ThrowableObject} bottle - The thrown bottle.
      */
     checkProjectileHit(bottle) { this.projectileManager.checkProjectileHit(bottle); }
 
     /**
-     * Trifft einen Gegner mit einer Flasche.
-     * @param {ThrowableObject} bottle - geworfene Flasche
-     * @param {Chicken} enemy - zu pruefender Gegner
+     * Hits an enemy with a bottle.
+     * @param {ThrowableObject} bottle - The thrown bottle.
+     * @param {Chicken} enemy - The enemy.
      */
     hitEnemyWithBottle(bottle, enemy) { this.projectileManager.hitEnemyWithBottle(bottle, enemy); }
 
     /**
-     * Trifft den Endboss mit einer Flasche.
-     * @param {ThrowableObject} bottle - geworfene Flasche
+     * Hits the boss with a bottle.
+     * @param {ThrowableObject} bottle - The thrown bottle.
      */
     hitBossWithBottle(bottle) { this.projectileManager.hitBossWithBottle(bottle); }
 
     /**
-     * Lässt eine Flasche zerbrechen.
-     * @param {ThrowableObject} bottle - geworfene Flasche
+     * Breaks a bottle.
+     * @param {ThrowableObject} bottle - The thrown bottle.
      */
     breakBottle(bottle) { this.projectileManager.breakBottle(bottle); }
 
     /**
-     * Zeigt kleine Effekte an.
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
-     * @param {string} color - Farbe des Effekts
+     * Creates a visual effect.
+     * @param {number} x - X position in pixels.
+     * @param {number} y - Y position in pixels.
+     * @param {string} color - Color of the effect.
      */
     emitParticles(x, y, color) { this.particleManager.emitParticles(x, y, color); }
 
     /**
-     * Bewegt die kleinen Effekte.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves the particles.
+     * @param {number} dt - Time in seconds.
      */
     updateParticles(dt) { this.particleManager.updateParticles(dt); }
 
-    /** Zeigt einen Effekt beim Landen. */
+    /** Shows an effect when Pico lands. */
     updateLanding() { this.particleManager.updateLanding(); }
 
-    /** Aktualisiert die Balken für Leben und Flaschen. */
+    /** Updates the status bars. */
     updateBars() {
         this.playerBar.setPercentage(this.energy);
         this.bottleBar.setPercentage(this.bottleCount * 20);
@@ -199,16 +251,16 @@ class World {
     }
 
     /**
-     * Zeigt den Boss-Balken erst in seiner Nähe.
-     * @returns {boolean} true, wenn die Boss-Anzeige eingeblendet werden soll.
+     * Checks if the boss bar should be shown.
+     * @returns {boolean} True if the boss bar should be shown.
      */
     isBossVisible() {
         return !this.endboss.isDead && this.character.x > this.endboss.x - 680;
     }
 
     /**
-     * Beendet das Spiel bei Sieg oder Niederlage.
-     * @param {boolean} victory - true bei Sieg, false bei Game Over
+     * Ends the game.
+     * @param {boolean} victory - True if Pico wins.
      */
     endGame(victory) {
         if (this.ended) return;
@@ -219,13 +271,14 @@ class World {
         GameUI.showResult(victory);
     }
 
-    /** Holt Gegner, Münzen und andere Dinge ins Level. */
+    /** Loads the level objects. */
     loadLevel() {
         const game = this;
         game.enemies = game.level.enemies;
         game.clouds = game.level.clouds;
         game.backgroundObjects = game.level.backgroundObjects;
         game.coins = game.level.coins;
+        game.hearts = [];
         game.bottles = game.level.bottles;
         game.obstacles = game.level.obstacles;
         game.endboss = game.level.endboss;
@@ -233,15 +286,16 @@ class World {
         game.levelWidth = game.level.level_end_x;
     }
 
-    /** Setzt Pico in die Spielwelt. */
+    /** Creates Pico. */
     createCharacter() {
         const game = this;
         game.character = new Character(game.keyboard);
         game.character.levelWidth = game.levelWidth;
         game.character.obstacles = game.obstacles;
+        game.character.sleepBlockers = [...game.obstacles, ...game.enemies, game.endboss];
     }
 
-    /** Erstellt die Balken am Bildschirm. */
+    /** Creates the status bars. */
     createStatusBars() {
         const game = this;
         game.playerBar = new StatusBar(16, 30, 160, '#ff497b', 'LEBEN');
@@ -249,7 +303,7 @@ class World {
         game.bossBar = new StatusBar(430, 30, 270, '#b65aff', 'ENDBOSS');
     }
 
-    /** Bereitet eine neue Spielrunde vor. */
+    /** Prepares a new game. */
     prepareGame() {
         const game = this;
         this.resetCounters();
@@ -261,7 +315,7 @@ class World {
         game.frameId = requestAnimationFrame((now) => game.draw(now));
     }
 
-    /** Setzt Punkte, Leben und Flaschen zurück. */
+    /** Resets health, coins and bottles. */
     resetCounters() {
         const game = this;
         game.cameraX = 0;

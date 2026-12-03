@@ -1,11 +1,11 @@
-/** Hindernis mit sichtbaren und physikalischen Abmessungen. */
+/** An obstacle in the level. */
 class Obstacle extends MovableObject {
     /**
-     * Erstellt ein Objekt der Klasse Obstacle.
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
-     * @param {number} width - Breite in Pixeln
-     * @param {number} height - Hoehe in Pixeln
+     * Creates an obstacle.
+     * @param {number} x - X position in pixels.
+     * @param {number} y - Y position in pixels.
+     * @param {number} width - Width in pixels.
+     * @param {number} height - Height in pixels.
      */
     constructor(x, y, width, height) {
         super();
@@ -16,6 +16,6 @@ class Obstacle extends MovableObject {
         this.offsetLeft = 7;
         this.offsetRight = 7;
         this.offsetTop = 5;
-        this.loadImage('img/obstacles/neon-cactus.svg');
+        this.loadImage('img/obstacles/neon-cactus-v2.svg');
     }
 }

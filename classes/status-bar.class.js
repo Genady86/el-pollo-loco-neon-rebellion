@@ -1,12 +1,12 @@
-/** Leinwand-Statusbar fuer Energie, Flaschen und Endboss. */
+/** Shows health or bottles. */
 class StatusBar {
     /**
-     * Erstellt ein Objekt der Klasse StatusBar.
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
-     * @param {number} width - Breite in Pixeln
-     * @param {string} color - Farbe des Effekts
-     * @param {string} label - Text der Anzeige
+     * Creates a status bar.
+     * @param {number} x - X position in pixels.
+     * @param {number} y - Y position in pixels.
+     * @param {number} width - Width in pixels.
+     * @param {string} color - Color of the effect.
+     * @param {string} label - Display text.
      */
     constructor(x, y, width, color, label) {
         this.x = x;
@@ -18,16 +18,16 @@ class StatusBar {
     }
 
     /**
-     * Begrenzt den Prozentwert sicher auf 0 bis 100.
-     * @param {number} value - neuer Wert der Anzeige
+     * Keeps the value between 0 and 100.
+     * @param {number} value - New value.
      */
     setPercentage(value) {
         this.percentage = Math.max(0, Math.min(100, value));
     }
 
     /**
-     * Zeichnet die Statusbar ohne SVG-/PNG-Abhaengigkeit.
-     * @param {CanvasRenderingContext2D} ctx - Zeichenflaeche des Canvas
+     * Draws the status bar.
+     * @param {CanvasRenderingContext2D} ctx - Canvas context.
      */
     draw(ctx) {
         ctx.save();

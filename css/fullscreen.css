@@ -1,0 +1,236 @@
+/* Fullscreen layout: the game, HUD and controls share the available viewport. */
+body.game-fullscreen {
+    padding: 0;
+    overflow: hidden;
+    background: #101827;
+}
+
+body.game-fullscreen > .game-header {
+    display: none;
+}
+
+body.game-fullscreen main {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    height: 100dvh;
+    max-height: none;
+    padding: 6px;
+    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+        max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    overflow: hidden;
+    background: #101827;
+}
+
+body.game-fullscreen #game-screen:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "hud actions" "forge forge" "play play" "keys keys";
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    min-height: 0;
+}
+
+body.game-fullscreen .game-actions {
+    grid-area: actions;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+    justify-content: flex-end;
+}
+
+body.game-fullscreen .game-actions button {
+    min-height: 36px;
+    padding: 5px 9px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+body.game-fullscreen .game-hud {
+    grid-area: hud;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    margin: 0;
+    padding: 3px;
+    gap: 3px;
+}
+
+body.game-fullscreen .game-hud > div {
+    padding: 4px 6px;
+    gap: 2px;
+    min-width: 0;
+}
+
+body.game-fullscreen .game-hud .hud-label {
+    font-size: 10px;
+    letter-spacing: 0;
+}
+
+body.game-fullscreen .game-hud strong {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+body.game-fullscreen #forge-status {
+    grid-area: forge;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow: visible;
+}
+
+body.game-fullscreen #canvas {
+    grid-area: play;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.game-fullscreen .game-controls {
+    grid-area: keys;
+    width: 100%;
+    margin: 0;
+    padding: 4px 8px;
+    gap: 6px;
+}
+
+body.game-fullscreen .mobile-controls {
+    grid-area: keys;
+    display: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+body.game-fullscreen #result-screen {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+}
+
+@media (max-width: 600px) {
+    body.game-fullscreen #game-screen:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+        grid-template-areas: "actions" "hud" "forge" "play" "keys";
+    }
+
+    body.game-fullscreen .game-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    body.game-fullscreen .game-hud .hud-label {
+        font-size: 9px;
+    }
+
+    body.game-fullscreen .game-hud strong {
+        font-size: 13px;
+    }
+}
+
+@media (pointer: coarse) {
+    body.game-fullscreen .game-controls {
+        display: none;
+    }
+
+    body.game-fullscreen .mobile-controls {
+        display: flex;
+    }
+
+    body.game-fullscreen .mobile-controls button {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 4px 8px;
+        font-size: 14px;
+        white-space: nowrap;
+        touch-action: none;
+    }
+}
+
+@media (max-height: 400px) and (orientation: landscape) {
+    body.game-fullscreen main {
+        padding: 3px;
+        padding: max(3px, env(safe-area-inset-top)) max(3px, env(safe-area-inset-right))
+            max(3px, env(safe-area-inset-bottom)) max(3px, env(safe-area-inset-left));
+    }
+
+    body.game-fullscreen #game-screen:not([hidden]) {
+        gap: 2px;
+    }
+
+    body.game-fullscreen .game-actions button {
+        min-height: 30px;
+        padding: 3px 6px;
+        font-size: 12px;
+    }
+
+    body.game-fullscreen .game-hud > div {
+        padding: 2px 4px;
+    }
+
+    body.game-fullscreen #forge-status {
+        font-size: 11px;
+    }
+
+    body.game-fullscreen .game-controls {
+        padding: 2px;
+    }
+}
+
+/* Touch controls overlay the lower corners in landscape fullscreen. */
+@media (pointer: coarse) and (orientation: landscape) {
+    body.game-fullscreen #game-screen:not([hidden]) {
+        position: relative;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        grid-template-areas: "hud actions" "forge forge" "play play";
+    }
+
+    body.game-fullscreen .mobile-controls {
+        grid-area: auto;
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        justify-content: flex-start;
+    }
+
+    body.game-fullscreen .mobile-controls button {
+        pointer-events: auto;
+        background: rgba(53, 34, 88, 0.78);
+    }
+
+    body.game-fullscreen .mobile-controls button:nth-child(3) {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 600px) and (pointer: coarse) and (orientation: landscape) {
+    body.game-fullscreen #game-screen:not([hidden]) {
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+        grid-template-areas: "actions" "hud" "forge" "play";
+    }
+}

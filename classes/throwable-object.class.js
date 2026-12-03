@@ -1,10 +1,10 @@
-/** Geworfene Flasche mit waagerechter Bewegung und Gravitation. */
+/** A thrown bottle. */
 class ThrowableObject extends MovableObject {
     /**
-     * Erstellt ein Objekt der Klasse ThrowableObject.
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
-     * @param {number} direction - Bewegungsrichtung
+     * Creates a thrown bottle.
+     * @param {number} x - X position in pixels.
+     * @param {number} y - Y position in pixels.
+     * @param {number} direction - Movement direction.
      */
     constructor(x, y, direction) {
         super();
@@ -14,11 +14,12 @@ class ThrowableObject extends MovableObject {
         this.height = 35;
         this.speedX = direction * 420;
         this.speedY = 340;
+        this.loadImage('img/collectibles/salsa-bottle.svg');
     }
 
     /**
-     * Aktualisiert die Wurfparabel.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves the thrown bottle.
+     * @param {number} dt - Time in seconds.
      */
     update(dt) {
         this.x += this.speedX * dt;
@@ -26,18 +27,4 @@ class ThrowableObject extends MovableObject {
         this.speedY -= 850 * dt;
     }
 
-    /**
-     * Visualisiert die Flugflasche.
-     * @param {CanvasRenderingContext2D} ctx - Zeichenflaeche des Canvas
-     */
-    draw(ctx) {
-        ctx.save();
-        ctx.fillStyle = '#2de5d8';
-        ctx.shadowColor = '#46e8ff';
-        ctx.shadowBlur = 13;
-        ctx.fillRect(this.x + 6, this.y, 13, 7);
-        ctx.fillStyle = '#ffbd45';
-        ctx.fillRect(this.x, this.y + 7, 25, 28);
-        ctx.restore();
-    }
 }

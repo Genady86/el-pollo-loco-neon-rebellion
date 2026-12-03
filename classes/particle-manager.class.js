@@ -1,18 +1,18 @@
-/** Verwaltet die Partikeleffekte fuer Treffer und Landungen. */
+/** Handles small visual effects. */
 class ParticleManager {
     /**
-     * Erstellt ein Objekt der Klasse ParticleManager.
-     * @param {World} world - aktuelle Spielwelt
+     * Creates the particle manager.
+     * @param {World} world - Current game world.
      */
     constructor(world) {
         this.world = world;
     }
 
     /**
-     * Erstellt hoechstens 120 aktive Partikel.
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
-     * @param {string} color - Farbe des Effekts
+     * Creates up to 120 active particles.
+     * @param {number} x - X position in pixels.
+     * @param {number} y - Y position in pixels.
+     * @param {string} color - Color of the effect.
      */
     emitParticles(x, y, color) {
         const particles = this.world.particles;
@@ -21,8 +21,8 @@ class ParticleManager {
     }
 
     /**
-     * Aktualisiert Effekte und entfernt verblasste Partikel.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves and removes particles.
+     * @param {number} dt - Time in seconds.
      */
     updateParticles(dt) {
         const world = this.world;
@@ -30,7 +30,7 @@ class ParticleManager {
         world.particles = world.particles.filter((item) => item.opacity > 0);
     }
 
-    /** Zeigt Funken, wenn Pico wieder den Boden beruehrt. */
+    /** Shows particles when Pico lands. */
     updateLanding() {
         const world = this.world;
         const above = world.character.isAboveGround();

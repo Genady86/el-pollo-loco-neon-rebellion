@@ -1,11 +1,11 @@
-/** Parallax-Wolke, die bei Pausen nicht weiterfliegt. */
+/** A moving cloud. */
 class Cloud extends MovableObject {
     /**
-     * Erstellt ein Objekt der Klasse Cloud.
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
-     * @param {number} speed - Geschwindigkeit
-     * @param {number} scale - Groessenfaktor
+     * Creates a cloud.
+     * @param {number} x - X position in pixels.
+     * @param {number} y - Y position in pixels.
+     * @param {number} speed - Movement speed.
+     * @param {number} scale - Size factor.
      */
     constructor(x, y, speed = 0.15, scale = 1) {
         super();
@@ -18,9 +18,9 @@ class Cloud extends MovableObject {
     }
 
     /**
-     * Verschiebt die Wolke zeitbasiert in der Welt.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
-     * @param {number} levelWidth - Breite des Levels
+     * Moves the cloud.
+     * @param {number} dt - Time in seconds.
+     * @param {number} levelWidth - Level width.
      */
     update(dt, levelWidth) {
         this.x -= this.speed * dt;

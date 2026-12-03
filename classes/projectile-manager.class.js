@@ -1,17 +1,14 @@
-/**
- * Verantwortlich fuer Flaschenwuerfe und Treffer.
- * Alle Spielwerte bleiben in World, damit sich das Verhalten nicht aendert.
- */
+/** Handles thrown bottles and their hits. */
 class ProjectileManager {
     /**
-     * Erstellt ein Objekt der Klasse ProjectileManager.
-     * @param {World} world - aktuelle Spielwelt
+     * Creates the projectile manager.
+     * @param {World} world - Current game world.
      */
     constructor(world) {
         this.world = world;
     }
 
-    /** Ein Wurf pro Tastendruck, mit kurzer Abklingzeit. */
+    /** Checks if a bottle can be thrown. */
     checkThrowInput() {
         const world = this.world;
         const pressed = world.keyboard.THROW;
@@ -20,7 +17,7 @@ class ProjectileManager {
         world.throwWasDown = pressed;
     }
 
-    /** Wirft eine vorhandene Flasche in Blickrichtung. */
+    /** Throws a bottle in the current direction. */
     throwBottle() {
         const world = this.world;
         if (world.bottleCount <= 0) return;
@@ -33,8 +30,8 @@ class ProjectileManager {
     }
 
     /**
-     * Aktualisiert Flaschen und entfernt zerbrochene Objekte.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves and removes thrown bottles.
+     * @param {number} dt - Time in seconds.
      */
     updateProjectiles(dt) {
         const world = this.world;
@@ -47,8 +44,8 @@ class ProjectileManager {
     }
 
     /**
-     * Prueft Rand, Hindernisse, Gegner und Endboss.
-     * @param {ThrowableObject} bottle - geworfene Flasche
+     * Checks what a bottle hits.
+     * @param {ThrowableObject} bottle - The thrown bottle.
      */
     checkProjectileHit(bottle) {
         const world = this.world;
@@ -61,9 +58,9 @@ class ProjectileManager {
     }
 
     /**
-     * Ein normaler Gegner stirbt nach einem Treffer.
-     * @param {ThrowableObject} bottle - geworfene Flasche
-     * @param {Chicken} enemy - zu pruefender Gegner
+     * Hits an enemy with a bottle.
+     * @param {ThrowableObject} bottle - The thrown bottle.
+     * @param {Chicken} enemy - The enemy.
      */
     hitEnemyWithBottle(bottle, enemy) {
         enemy.die();
@@ -72,21 +69,20 @@ class ProjectileManager {
     }
 
     /**
-     * Verletzt den Boss und beendet das Level bei Sieg.
-     * @param {ThrowableObject} bottle - geworfene Flasche
+     * Hits the boss with a bottle.
+     * @param {ThrowableObject} bottle - The thrown bottle.
      */
     hitBossWithBottle(bottle) {
         const world = this.world;
-        const defeated = world.endboss.hit(20);
+        world.endboss.hit(20);
         this.breakBottle(bottle);
         audioManager.playSound('boss');
         GameUI.updateHUD(world);
-        if (defeated) world.endGame(true);
     }
 
     /**
-     * Zerbricht die Flasche und erzeugt Funken.
-     * @param {ThrowableObject} bottle - geworfene Flasche
+     * Breaks the bottle and shows sparks.
+     * @param {ThrowableObject} bottle - The thrown bottle.
      */
     breakBottle(bottle) {
         if (bottle.isRemoved) return;

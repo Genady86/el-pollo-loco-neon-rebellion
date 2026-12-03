@@ -1,10 +1,10 @@
-/** Kleiner optionaler Effekt ohne Auswirkung auf die Treffermechanik. */
+/** A small visual effect. */
 class Particle {
     /**
-     * Erstellt ein Objekt der Klasse Particle.
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
-     * @param {string} color - Farbe des Effekts
+     * Creates a particle.
+     * @param {number} x - X position in pixels.
+     * @param {number} y - Y position in pixels.
+     * @param {string} color - Color of the effect.
      */
     constructor(x, y, color) {
         this.x = x;
@@ -16,8 +16,8 @@ class Particle {
     }
 
     /**
-     * Bewegt die Partikel zeitabhaengig.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
+     * Moves the particle.
+     * @param {number} dt - Time in seconds.
      */
     update(dt) {
         this.x += this.speedX * dt;
@@ -26,8 +26,8 @@ class Particle {
     }
 
     /**
-     * Malt einen sanft ausblendenden Funken.
-     * @param {CanvasRenderingContext2D} ctx - Zeichenflaeche des Canvas
+     * Draws the particle.
+     * @param {CanvasRenderingContext2D} ctx - Canvas context.
      */
     draw(ctx) {
         ctx.save();

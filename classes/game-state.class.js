@@ -1,12 +1,12 @@
-/** Zentrale pausierbare Spielzeit. */
+/** Stores the game time and pause state. */
 class GameState {
     static isPaused = false;
     static pausedAt = 0;
     static pausedDuration = 0;
 
     /**
-     * Liefert die aktuelle Spielzeit ohne Pausendauer.
-     * @returns {number} Spielzeit in Millisekunden ohne Pausendauer.
+     * Returns the game time without paused time.
+     * @returns {number} Game time in milliseconds.
      */
     static now() {
         const time = this.isPaused ? this.pausedAt : Date.now();
@@ -14,8 +14,8 @@ class GameState {
     }
 
     /**
-     * Schaltet die Spielpause ein oder aus.
-     * @param {boolean} paused - Pause ein- oder ausschalten
+     * Pauses or resumes the game.
+     * @param {boolean} paused - True to pause the game.
      */
     static setPaused(paused) {
         if (paused === this.isPaused) return;
@@ -24,9 +24,7 @@ class GameState {
         this.isPaused = paused;
     }
 
-    /**
-     * Setzt die gemeinsame Spielzeit zurueck.
-     */
+    /** Resets the game time. */
     static reset() {
         this.isPaused = false;
         this.pausedAt = 0;

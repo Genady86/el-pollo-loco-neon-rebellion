@@ -1,4 +1,4 @@
-/** Pollo Bandido: normaler Patrouillen-Gegner. */
+/** Pollo Bandido patrols the level. */
 class Chicken extends MovableObject {
     IMAGES_DEATH = [
         'img/enemies/pollo-bandido/death/pollo-bandido-death-01-hit-react.png',
@@ -8,17 +8,17 @@ class Chicken extends MovableObject {
     ];
 
     /**
-     * Erstellt ein Objekt der Klasse Chicken.
-     * @param {number} x - X-Position in Pixeln
+     * Creates a chicken.
+     * @param {number} x - X position in pixels.
      */
     constructor(x = 480) {
         super();
         this.loadImage('img/enemies/pollo-bandido-idle-01.png');
         this.loadImages(this.IMAGES_DEATH);
+        this.setupWalkImages('pollo-bandido');
         this.x = x;
         this.y = 290;
         this.startX = x;
-        this.detectionRange = 250;
         this.speed = 55;
         this.direction = -1;
         this.isDead = false;
@@ -26,7 +26,7 @@ class Chicken extends MovableObject {
         this.setupOffsets();
     }
 
-    /** Legt die Abstaende fuer die Kollision fest. */
+    /** Sets the hitbox. */
     setupOffsets() {
         this.offsetLeft = 20;
         this.offsetRight = 20;
@@ -35,25 +35,39 @@ class Chicken extends MovableObject {
     }
 
     /**
-     * Patrouilliert und blickt zu Pico, wenn er nah genug ist.
-     * @param {number} dt - Zeit seit dem letzten Bild in Sekunden
-     * @param {number} picoX - X-Position von Pico
+     * Moves the enemy and updates its walking image.
+     * @param {number} dt - Time since the last frame in seconds.
      */
-    update(dt, picoX) {
+    update(dt) {
         if (this.isDead) return this.updateDeathAnimation();
         if (this.x < this.startX - 55) this.direction = 1;
         if (this.x > this.startX + 55) this.direction = -1;
         this.x += this.direction * this.speed * dt;
-        this.otherDirection = this.direction > 0;
-
-        // Pico in der Naehe: Blickrichtung anpassen, Patrouille beibehalten.
-        const distance = picoX - this.x;
-        if (Math.abs(distance) < this.detectionRange) {
-            this.otherDirection = distance > 0;
-        }
+        this.otherDirection = this.direction < 0;
+        this.updateWalkAnimation();
     }
 
-    /** Startet nach einem erfolgreichen Sprung oder Flaschenwurf. */
+    /** Loads the six walking frames for this enemy type.
+     * @param {string} type - Enemy asset folder.
+     */
+    setupWalkImages(type) {
+        this.walkImages = Array.from({ length: 6 }, (_, index) =>
+            'img/enemies/' + type + '/walk/' + type + '-walk-0' + (index + 1) + '.png');
+        this.loadImages(this.walkImages);
+        this.img = this.imageCache[this.walkImages[0]];
+        this.walkAt = GameState.now();
+        this.currentImage = 1;
+    }
+
+    /** Advances the walking animation at a steady rate. */
+    updateWalkAnimation() {
+        const now = GameState.now();
+        if (now - this.walkAt < 130) return;
+        this.playAnimation(this.walkImages);
+        this.walkAt = now;
+    }
+
+    /** Starts the death animation. */
     die() {
         if (this.isDead) return;
         this.isDead = true;
@@ -61,7 +75,7 @@ class Chicken extends MovableObject {
         this.currentImage = 0;
     }
 
-    /** Original-Death-Frames aus dem vorhandenen Spriteordner. */
+    /** Shows the death frames and removes the enemy. */
     updateDeathAnimation() {
         const elapsed = GameState.now() - this.deadAt;
         const index = Math.min(3, Math.floor(elapsed / 180));
@@ -70,22 +84,68 @@ class Chicken extends MovableObject {
     }
 }
 
-/** Zweiter Gegnertyp: kleiner, schneller, geringere Trefferflaeche. */
+/** Neon Gallo is a fast enemy. */
 class SmallChicken extends Chicken {
     /**
-     * Erstellt ein Objekt der Klasse SmallChicken.
-     * @param {number} x - X-Position in Pixeln
+     * Creates Neon Gallo.
+     * @param {number} x - X position in pixels.
      */
     constructor(x) {
         super(x);
-        this.width = 70;
-        this.height = 95;
-        this.y = 345;
+        this.width = 123;
+        this.height = 184;
+        this.y = 261;
         this.speed = 110;
-        this.offsetLeft = 12;
-        this.offsetRight = 12;
-        this.offsetTop = 12;
-        this.offsetBottom = 8;
-        this.visualFilter = 'hue-rotate(125deg)';
+        this.setupGalloOffsets();
+        this.setupWalkImages('neon-gallo');
+        this.IMAGES_DEATH = [];
+    }
+
+    /** Sets the hitbox for Neon Gallo. */
+    setupGalloOffsets() {
+        this.offsetLeft = 26;
+        this.offsetRight = 26;
+        this.offsetTop = 52;
+        this.offsetBottom = 26;
+    }
+
+    /** Removes Neon Gallo after the fall. */
+    updateDeathAnimation() {
+        if (GameState.now() - this.deadAt > 1150) this.isRemoved = true;
+    }
+
+    /**
+     * Draws Neon Gallo in his current pose.
+     * @param {CanvasRenderingContext2D} ctx - Canvas context.
+     */
+    draw(ctx) {
+        if (this.isRemoved || !this.img || !this.img.complete || !this.img.naturalWidth) return;
+        ctx.save();
+        if (this.isDead) {
+            this.drawFalling(ctx);
+        } else {
+            ctx.translate(this.x + this.width / 2, this.y);
+            ctx.scale(this.otherDirection ? -1 : 1, 1);
+            ctx.drawImage(this.img, -this.width / 2, 0, this.width, this.height);
+        }
+        ctx.restore();
+    }
+
+    /**
+     * Turns the original image until it lies on the ground.
+     * @param {CanvasRenderingContext2D} ctx - Canvas context.
+     */
+    drawFalling(ctx) {
+        const elapsed = Math.max(0, GameState.now() - this.deadAt);
+        const angle = Math.min(1, elapsed / 540) * Math.PI / 2;
+        const ground = this.y + this.height * 110 / 128;
+        const halfHeight = this.height * 37 / 128;
+        const halfWidth = this.width * 38 / 128;
+        const centerY = ground - halfHeight * Math.cos(angle) - halfWidth * Math.sin(angle);
+        ctx.translate(this.x + this.width / 2, centerY);
+        ctx.scale(this.otherDirection ? -1 : 1, 1);
+        ctx.rotate(-angle);
+        ctx.globalAlpha *= Math.max(0, Math.min(1, (1150 - elapsed) / 250));
+        ctx.drawImage(this.img, -this.width / 2, -this.height * 73 / 128, this.width, this.height);
     }
 }

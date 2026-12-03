@@ -1,6 +1,6 @@
 /**
- * Erzeugt pro Spielrunde vollstaendig frische Levelobjekte.
- * @returns {Level} Neues Levelobjekt fuer eine Spielrunde.
+ * Creates a fresh level.
+ * @returns {Level} A new level.
  */
 function createLevel1() {
     return new Level(createEnemies(), createClouds(), createBackgroundObjects(),
@@ -9,8 +9,8 @@ function createLevel1() {
 }
 
 /**
- * Zwei Gegnertypen: normaler Bandido und schnelles Chicken.
- * @returns {Chicken[]} Gegner fuer das Level.
+ * Creates the enemies.
+ * @returns {Chicken[]} Level enemies.
  */
 function createEnemies() {
     return [new Chicken(480), new SmallChicken(790), new Chicken(1090),
@@ -18,8 +18,8 @@ function createEnemies() {
 }
 
 /**
- * Wolken mit leicht unterschiedlichen Geschwindigkeiten.
- * @returns {Cloud[]} Wolken fuer das Level.
+ * Creates the clouds.
+ * @returns {Cloud[]} Level clouds.
  */
 function createClouds() {
     return [new Cloud(90, 25, .1, .8), new Cloud(380, 65, .16, 1),
@@ -28,8 +28,8 @@ function createClouds() {
 }
 
 /**
- * Drei bereits vorhandene Original-Hintergrundbilder.
- * @returns {BackgroundObject[]} Hintergrundebenen fuer das Level.
+ * Creates the background objects.
+ * @returns {BackgroundObject[]} Background objects.
  */
 function createBackgroundObjects() {
     return [new BackgroundObject('img/backgrounds/fiesta-level1-01.png', 0),
@@ -38,8 +38,8 @@ function createBackgroundObjects() {
 }
 
 /**
- * Fuenf Originalmuenzen.
- * @returns {Coin[]} Sammelbare Muenzen.
+ * Creates the starting coins.
+ * @returns {Coin[]} Collectible coins.
  */
 function createCoins() {
     return [new Coin(260, 320), new Coin(670, 235), new Coin(1040, 320),
@@ -47,8 +47,8 @@ function createCoins() {
 }
 
 /**
- * Sechs Flaschen fuer mindestens fuenf notwendige Bosstreffer.
- * @returns {Bottle[]} Sammelbare Flaschen.
+ * Creates the starting bottles.
+ * @returns {Bottle[]} Collectible bottles.
  */
 function createBottles() {
     return [new Bottle(300), new Bottle(590), new Bottle(970),
@@ -56,8 +56,8 @@ function createBottles() {
 }
 
 /**
- * Kakteen stehen an denselben Stellen wie in der Basis.
- * @returns {Obstacle[]} Hindernisse des Levels.
+ * Creates the cactus obstacles.
+ * @returns {Obstacle[]} Level obstacles.
  */
 function createObstacles() {
     return [new Obstacle(860, 360, 55, 80), new Obstacle(1260, 350, 65, 90),

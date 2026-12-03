@@ -1,25 +1,23 @@
-/**
- * Verwaltet Sammelobjekte, Gegnerkontakte und Schaden.
- * Die World behält Kamera, Spielschleife und Endzustand.
- */
+/** Checks collisions and item collection. */
 class CollisionManager {
     /**
-     * Erstellt ein Objekt der Klasse CollisionManager.
-     * @param {World} world - aktuelle Spielwelt
+     * Creates the collision manager.
+     * @param {World} world - Current game world.
      */
     constructor(world) {
         this.world = world;
     }
 
-    /** Prueft alle Arten von Beruehrungen. */
+    /** Checks all collisions. */
     checkCollisions() {
         this.collectCoins();
         this.collectBottles();
+        this.collectHearts();
         this.world.enemies.forEach((enemy) => this.checkEnemyCollision(enemy));
         this.checkBossCollision();
     }
 
-    /** Eine Muenze kann nur einmal gesammelt werden. */
+    /** Collects each coin once. */
     collectCoins() {
         const world = this.world;
         world.coins.forEach((coin) => {
@@ -31,7 +29,7 @@ class CollisionManager {
         });
     }
 
-    /** Flaschen aktualisieren Vorrat und HUD. */
+    /** Collects bottles. */
     collectBottles() {
         const world = this.world;
         world.bottles.forEach((bottle) => {
@@ -44,8 +42,8 @@ class CollisionManager {
     }
 
     /**
-     * Normaler Gegner: Kopfsprung oder Seitenschaden.
-     * @param {Chicken} enemy - zu pruefender Gegner
+     * Checks contact with an enemy.
+     * @param {Chicken} enemy - The enemy.
      */
     checkEnemyCollision(enemy) {
         if (enemy.isDead || enemy.isRemoved) return;
@@ -54,16 +52,27 @@ class CollisionManager {
         enemy.wasColliding = collision;
     }
 
-    /** Der Endboss verletzt Pico bei Beruehrung. */
+    /** Checks whether the boss punch hits Pico. */
     checkBossCollision() {
         const world = this.world;
-        if (world.endboss.isDead) return;
-        if (world.character.isColliding(world.endboss)) this.damageCharacter(20);
+        if (world.endboss.canHit(world.character)) this.damageCharacter(20);
+    }
+
+    /** Restores health when Pico collects a heart. */
+    collectHearts() {
+        const world = this.world;
+        world.hearts.forEach((heart) => {
+            if (heart.isRemoved || world.energy >= 100 || !world.character.isColliding(heart)) return;
+            heart.isRemoved = true;
+            world.energy = Math.min(100, world.energy + 20);
+            audioManager.playSound('coin');
+            GameUI.updateHUD(world);
+        });
     }
 
     /**
-     * Nur gueltige Kopfspruenge besiegen normale Chicken.
-     * @param {Chicken} enemy - zu pruefender Gegner
+     * Checks if Pico stomps an enemy.
+     * @param {Chicken} enemy - The enemy.
      */
     reportCollision(enemy) {
         const world = this.world;
@@ -77,8 +86,8 @@ class CollisionManager {
     }
 
     /**
-     * Schaden mit einer Sekunde Trefferschutz.
-     * @param {number} amount - Schadenspunkte
+     * Damages Pico with a short cooldown.
+     * @param {number} amount - Health points.
      */
     damageCharacter(amount) {
         const world = this.world;

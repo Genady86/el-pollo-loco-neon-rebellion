@@ -1,4 +1,4 @@
-/** Gemeinsame Basis fuer Spielfiguren und Levelobjekte. */
+/** The base class for game objects. */
 class MovableObject {
     x = 120;
     y = 250;
@@ -14,8 +14,8 @@ class MovableObject {
     isRemoved = false;
 
     /**
-     * Laedt ein Sprite ueber den vorgegebenen relativen Pfad.
-     * @param {string} path - Dateipfad
+     * Loads one image.
+     * @param {string} path - Image or sound path.
      */
     loadImage(path) {
         this.img = new Image();
@@ -23,8 +23,8 @@ class MovableObject {
     }
 
     /**
-     * Laedt alle Frames einmal in den Bildcache.
-     * @param {string[]} paths - Liste der Bildpfade
+     * Loads the animation images.
+     * @param {string[]} paths - Image paths.
      */
     loadImages(paths) {
         paths.forEach((path) => {
@@ -35,8 +35,8 @@ class MovableObject {
     }
 
     /**
-     * Wechselt zum naechsten Frame.
-     * @param {string[]} images - Bildpfade fuer die Animation
+     * Shows the next animation frame.
+     * @param {string[]} images - Animation image paths.
      */
     playAnimation(images) {
         if (!images.length) return;
@@ -45,7 +45,7 @@ class MovableObject {
         this.currentImage++;
     }
 
-    /** Berechnet die rechteckige Hitbox unter Beruecksichtigung aller Offsets. */
+    /** Returns the hitbox. */
     hitbox() {
         return {
             left: this.x + this.offsetLeft,
@@ -56,9 +56,9 @@ class MovableObject {
     }
 
     /**
-     * True, wenn sich zwei tatsaechliche Trefferflaechen schneiden.
-     * @param {MovableObject} other - anderes Objekt fuer den Vergleich
-     * @returns {boolean} true, wenn sich die Trefferflaechen ueberschneiden.
+     * Checks if two objects collide.
+     * @param {MovableObject} other - The other object.
+     * @returns {boolean} True if the objects collide.
      */
     isColliding(other) {
         const a = this.hitbox();

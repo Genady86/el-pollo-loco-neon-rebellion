@@ -55,8 +55,5 @@ Dabei übe ich Klassen, Funktionen, Tastatureingaben und das Zeichnen im Canvas.
 
 ## Vor der Abgabe
 
-Das Spiel sollte einmal bis zum Sieg durchgespielt werden.
-Auch Ton und Steuerung auf einem echten Handy sollten geprüft werden.
-
 Das Impressum liegt unter `templates/impressum.html`.
 Vor einer öffentlichen Veröffentlichung prüfe ich die Rechte an Bildern und Sounds.

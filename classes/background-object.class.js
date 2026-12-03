@@ -1,10 +1,10 @@
-/** Eine einzelne Hintergrund-Kachel. */
+/** A background image. */
 class BackgroundObject extends MovableObject {
     /**
-     * Erstellt ein Objekt der Klasse BackgroundObject.
-     * @param {string} path - Dateipfad
-     * @param {number} x - X-Position in Pixeln
-     * @param {number} y - Y-Position in Pixeln
+     * Creates a background object.
+     * @param {string} path - Image or sound path.
+     * @param {number} x - X position in pixels.
+     * @param {number} y - Y position in pixels.
      */
     constructor(path, x, y = 0) {
         super();

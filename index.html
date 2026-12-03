@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/spieloberflaeche.css" />
     <link rel="stylesheet" href="css/neon-design.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/fullscreen.css" />
   </head>
   <body>
     <header class="game-header">
@@ -112,14 +113,28 @@
             ×
           </button>
           <h2>So spielst du</h2>
-          <p>A / D oder Pfeile links/rechts: bewegen.</p>
-          <p>
-            Leertaste oder Pfeil hoch: springen. F: Flasche werfen. E: Schmiede.
-          </p>
-          <p>
-            Springe von oben auf die kleinen Gegner. Flaschen verletzen den
-            Endboss.
-          </p>
+          <div class="help-controls">
+            <p class="help-row">
+              <span class="help-keys"><kbd>A</kbd> <kbd>D</kbd> oder <kbd>&larr;</kbd> <kbd>&rarr;</kbd></span>
+              <span>Bewegen</span>
+            </p>
+            <p class="help-row">
+              <span class="help-keys"><kbd>Leertaste</kbd> oder <kbd>&uarr;</kbd></span>
+              <span>Springen</span>
+            </p>
+            <p class="help-row">
+              <span class="help-keys"><kbd>F</kbd></span>
+              <span>Flasche werfen</span>
+            </p>
+            <p class="help-row">
+              <span class="help-keys"><kbd>E</kbd></span>
+              <span>Neon-Schmiede benutzen</span>
+            </p>
+          </div>
+          <p class="help-tip"><strong>Spieltipps:</strong> Springe von oben auf kleine Gegner.
+            Tausche in der Neon-Schmiede 3 M&uuml;nzen gegen 2 Flaschen.
+            Supremo verliert bei seinen Wutspr&uuml;ngen zwei M&uuml;nzen und dann ein Herz (+20 Leben).
+            Besiege den Endboss mit Flaschen.</p>
         </div>
       </section>
       <section id="rotate-screen" aria-live="polite">
@@ -133,6 +148,7 @@
     <script src="classes/cloud.class.js"></script>
     <script src="classes/background-object.class.js"></script>
     <script src="classes/coin.class.js"></script>
+    <script src="classes/health-pack.class.js"></script>
     <script src="classes/bottle.class.js"></script>
     <script src="classes/obstacle.class.js"></script>
     <script src="classes/character.class.js"></script>
