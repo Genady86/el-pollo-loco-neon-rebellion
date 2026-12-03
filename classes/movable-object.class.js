@@ -1,3 +1,14 @@
+const RESOURCE_VERSION = '20261203-2';
+
+/**
+ * Adds the current version to a local asset URL.
+ * @param {string} path - Asset path.
+ * @returns {string} Versioned URL.
+ */
+function versionedResource(path) {
+    return path + '?v=' + RESOURCE_VERSION;
+}
+
 /** The base class for game objects. */
 class MovableObject {
     x = 120;
@@ -19,7 +30,7 @@ class MovableObject {
      */
     loadImage(path) {
         this.img = new Image();
-        this.img.src = path;
+        this.img.src = versionedResource(path);
     }
 
     /**
@@ -29,7 +40,7 @@ class MovableObject {
     loadImages(paths) {
         paths.forEach((path) => {
             const image = new Image();
-            image.src = path;
+            image.src = versionedResource(path);
             this.imageCache[path] = image;
         });
     }

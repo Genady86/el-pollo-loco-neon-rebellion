@@ -2,7 +2,7 @@
 class AudioManager {
     /** Creates the audio manager. */
     constructor() {
-        this.music = new Audio('audio/music/PICO_NEON_FIESTA_RUSH_Game_Audio.ogg');
+        this.music = new Audio(versionedResource('audio/music/PICO_NEON_FIESTA_RUSH_Game_Audio.ogg'));
         this.music.loop = true;
         this.music.volume = .25;
         this.sounds = this.createSounds();
@@ -55,7 +55,7 @@ class AudioManager {
      * @returns {HTMLAudioElement} The audio element.
      */
     createSound(path, volume) {
-        const sound = new Audio(path);
+        const sound = new Audio(versionedResource(path));
         sound.volume = volume;
         sound.preload = 'auto';
         return sound;

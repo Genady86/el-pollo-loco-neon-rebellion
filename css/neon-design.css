@@ -1,7 +1,7 @@
 /* Lokal gespeicherte Schrift fuer Titel und Spielbuttons. */
 @font-face {
     font-family: 'Rajdhani';
-    src: url('../fonts/Rajdhani-Bold.ttf') format('truetype');
+    src: url('../fonts/Rajdhani-Bold.ttf?v=20261203-2') format('truetype');
     font-weight: bold;
     font-style: normal;
 }
@@ -42,7 +42,7 @@ body {
 
 /* Neon-Mexiko nur auf der Startseite anzeigen. */
 body:not(.game-active) {
-    background: #10152c url('../img/fiesta/neon-mexiko-night.webp')
+    background: #10152c url('../img/fiesta/neon-mexiko-night.webp?v=20261203-2')
         center center / cover no-repeat fixed;
 }
 
@@ -101,7 +101,7 @@ body:not(.game-active) {
     z-index: -1;
 }
 #home-screen {
-    background-image: linear-gradient(rgba(18, 15, 33, .82), rgba(18, 15, 33, .82)), url('../img/fiesta/dorf-klassisch.webp');
+    background-image: linear-gradient(rgba(18, 15, 33, .82), rgba(18, 15, 33, .82)), url('../img/fiesta/dorf-klassisch.webp?v=20261203-2');
     background-position: center;
     background-size: cover;
 }
@@ -294,11 +294,11 @@ body:not(.game-active) {
 }
 
 #result-screen.is-victory {
-    background-image: url('../img/fiesta/win-festival.webp');
+    background-image: url('../img/fiesta/win-festival.webp?v=20261203-2');
 }
 
 #result-screen.is-defeat {
-    background-image: url('../img/fiesta/game-over-rain.webp');
+    background-image: url('../img/fiesta/game-over-rain.webp?v=20261203-2');
 }
 
 #result-screen.is-defeat::before {

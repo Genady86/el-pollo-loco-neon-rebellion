@@ -8,7 +8,7 @@ class WorldRenderer {
         this.world = world;
         this.ctx = world.ctx;
         this.fiestaVillage = new Image();
-        this.fiestaVillage.src = 'img/fiesta/fiesta-village-neon-grounded.webp';
+        this.fiestaVillage.src = versionedResource('img/fiesta/fiesta-village-neon-grounded.webp');
     }
 
     /** Draws the game layers. */
